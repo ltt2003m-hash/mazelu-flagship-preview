@@ -473,4 +473,3 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
   .spec-list > div { grid-template-columns: 1fr; gap: 2px; }
   .brand span { display: none; }
 }
-.grid-foot { margin-top: 32px; display: flex; justify-content: center; }
