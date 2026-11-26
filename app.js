@@ -218,32 +218,6 @@
     scrollToId("sizing");
   });
 
-  /* ---------------- Engineering ---------------- */
-  function renderEng() {
-    var steps = d().anat_steps || [];
-    $("eng-steps").innerHTML = steps.map(function (s, i) {
-      var on = i === state.eng;
-      return '<button type="button" class="eng-step' + (on ? " is-active" : "") + '" role="tab" aria-selected="' + on + '" data-step="' + i + '">' +
-        '<h3>' + esc(s.h) + '</h3>' +
-        '<div class="eng-detail"><div><p>' + esc(s.p) + '</p><span class="spec">' + esc(s.s) + '</span></div></div></button>';
-    }).join("");
-  }
-  var ORIGINS = ["45% 52%", "62% 35%", "30% 16%"];
-  function setEng(i) {
-    state.eng = i;
-    document.querySelectorAll(".eng-step").forEach(function (b, j) {
-      b.classList.toggle("is-active", j === i);
-      b.setAttribute("aria-selected", String(j === i));
-    });
-    document.querySelectorAll(".reticle-node").forEach(function (n, j) { n.classList.toggle("is-active", j === i); });
-    var img = $("cutaway-image");
-    if (img && !reduced) { img.style.transformOrigin = ORIGINS[i]; img.style.transform = i === 0 ? "scale(1)" : "scale(1.06)"; }
-  }
-  $("eng-steps").addEventListener("click", function (e) {
-    var b = e.target.closest(".eng-step");
-    if (b) setEng(parseInt(b.getAttribute("data-step"), 10) || 0);
-  });
-
   /* ---------------- Applications / co-dev / tables ---------------- */
   function renderApps() {
     var x = d();
@@ -405,7 +379,7 @@
     if (!revealIO) return;
     document.querySelectorAll(".reveal:not(.is-in)").forEach(function (el) { revealIO.observe(el); });
   }
-  document.querySelectorAll(".section-head, .eng-panel, .sizing-card, .cinema, .rfq-panel, .codev, .faq").forEach(function (el) { el.classList.add("reveal"); });
+  document.querySelectorAll(".section-head, .sizing-card, .cinema, .rfq-panel, .codev, .faq").forEach(function (el) { el.classList.add("reveal"); });
 
   /* ---------------- Language ---------------- */
   function applyLang(lang) {
@@ -433,8 +407,6 @@
     fillSelect("calc-medium", x.med_options, "water");
     fillSelect("calc-alloy", x.alloy_options, "SS316L");
     renderProducts();
-    renderEng();
-    setEng(state.eng);
     renderApps();
     renderPlant();
     compute();
