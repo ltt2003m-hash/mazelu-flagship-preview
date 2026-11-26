@@ -199,6 +199,11 @@ h1 {
   letter-spacing: -0.038em;
 }
 
+html:lang(zh) h1 {
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
 h2 {
   font-size: var(--text-heading);
   font-weight: 600;
@@ -458,9 +463,10 @@ li {
 
 .segmented-label {
   display: block;
-  padding: 0.55rem 1rem;
+  padding: 0.55rem 0.9rem;
   font-size: var(--text-sm);
   font-weight: 500;
+  white-space: nowrap;
   color: var(--muted-on-light);
   border-right: 1px solid var(--light-border);
   user-select: none;
@@ -996,11 +1002,337 @@ li {
   color: var(--obsidian);
 }
 
-.plant-ledger-grid {
+.catalog-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* ==========================================================================
+   SLIDE-OVER ENGINEERING TECHNICAL SHEET DRAWER
+   ========================================================================== */
+.spec-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-out-expo);
+}
+
+.spec-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.spec-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 210;
+  width: min(760px, 100vw);
+  background-color: var(--white);
+  color: var(--ink);
+  border-left: 1px solid var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(100%);
+  transition: transform 260ms var(--ease-out-expo);
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-drawer.is-open {
+  transform: translateX(0);
+}
+
+.drawer-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.75rem;
+  background-color: var(--obsidian);
+  color: var(--white);
+  border-bottom: 1px solid var(--obsidian-border-strong);
+}
+
+.drawer-code {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+.drawer-close-btn {
+  padding: 0.42rem 0.95rem;
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--white);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out-expo), color 160ms var(--ease-out-expo);
+}
+
+.drawer-close-btn:hover {
+  background-color: var(--white);
+  color: var(--obsidian);
+}
+
+.drawer-body {
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.drawer-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--ink);
+}
+
+.drawer-compare-item {
+  background-color: var(--paper);
+}
+
+.drawer-compare-item:first-child {
+  border-right: 1px solid var(--ink);
+}
+
+.drawer-compare-item img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-bottom: 1px solid var(--light-border);
+}
+
+.drawer-compare-cap {
+  padding: 0.6rem 0.85rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+  background-color: var(--white);
+}
+
+.drawer-spec-list {
+  border-top: 1px solid var(--ink);
+}
+
+.drawer-spec-block {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--light-border);
+}
+
+.drawer-spec-block h3 {
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+
+.drawer-spec-block p {
+  color: var(--muted-on-light);
+}
+
+.drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+/* ==========================================================================
+   SECTION 4 — INDUSTRY APPLICATIONS & PROJECT TRACK RECORD (#000000)
+   ========================================================================== */
+.apps-section {
+  padding-block: var(--section-py);
+  border-top: 1px solid var(--obsidian-border-strong);
+}
+
+.apps-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.apps-head p {
+  color: var(--muted-on-dark);
+  max-width: 56ch;
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--obsidian-border-strong);
   border-left: 1px solid var(--obsidian-border-strong);
+  margin-bottom: 4rem;
+}
+
+.app-card {
+  border-right: 1px solid var(--obsidian-border-strong);
+  border-bottom: 1px solid var(--obsidian-border-strong);
+  background-color: var(--obsidian);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-bottom: 1px solid var(--obsidian-border);
+}
+
+.app-card-body {
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+.app-card-meta {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--silver-line);
+  margin-bottom: 0.55rem;
+}
+
+.app-card-body h3 {
+  color: var(--white);
+  margin-bottom: 0.65rem;
+}
+
+.app-card-body p {
+  color: var(--muted-on-dark);
+}
+
+/* Architectural Data Tables (Dark & Light Polarity) */
+.ledger-wrap {
+  border-top: 1px solid var(--obsidian-border-strong);
+  padding-top: 2.5rem;
+}
+
+.ledger-head {
+  margin-bottom: 1.5rem;
+}
+
+.ledger-head h3 {
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+
+.ledger-head p {
+  font-size: var(--text-sm);
+  color: var(--muted-on-dark);
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--obsidian-border-strong);
+}
+
+.table-scroll--light {
+  border-color: var(--ink);
+}
+
+.arch-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 680px;
+}
+
+.arch-table th,
+.arch-table td {
+  padding: 0.9rem 1.1rem;
+  font-size: var(--text-sm);
+  border-bottom: 1px solid var(--obsidian-border);
+  vertical-align: top;
+}
+
+.arch-table th {
+  font-weight: 600;
+  color: var(--white);
+  background-color: var(--obsidian-elevated);
+}
+
+.arch-table td {
+  color: var(--silver-line);
+}
+
+.arch-table tr:last-child td {
+  border-bottom: none;
+}
+
+.arch-table--light th {
+  color: var(--white);
+  background-color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.arch-table--light td {
+  color: var(--ink);
+  border-bottom-color: var(--light-border);
+  background-color: var(--white);
+}
+
+/* ==========================================================================
+   SECTION 5 — FINNED-TUBE METALLURGY & 5-GATE CO-DEVELOPMENT (#FFFFFF)
+   ========================================================================== */
+.craft-section {
+  padding-block: var(--section-py);
+  border-top: 1px solid var(--ink);
+}
+
+.codev-wrap {
+  margin-top: 3.5rem;
+}
+
+.codev-wrap > h3 {
+  margin-bottom: 1.25rem;
+  color: var(--ink);
+}
+
+.codev-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--ink);
+}
+
+.codev-step {
+  padding: 1.35rem;
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  background-color: var(--paper-subtle);
+}
+
+.codev-step h3 {
+  color: var(--ink);
+  margin-bottom: 0.55rem;
+}
+
+.codev-step p {
+  font-size: var(--text-sm);
+  color: var(--muted-on-light);
+}
+
+/* ==========================================================================
+   PLANT 6-PROCESS LEDGER & ENGINEERING FAQ ACCORDION
+   ========================================================================== */
+.plant-ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--obsidian-border-strong);
+  border-left: 1px solid var(--obsidian-border-strong);
+  margin-bottom: 4rem;
 }
 
 .plant-ledger-item {
@@ -1031,8 +1363,62 @@ li {
   color: var(--muted-on-dark);
 }
 
+.faq-wrap {
+  border-top: 1px solid var(--obsidian-border-strong);
+  padding-top: 3rem;
+}
+
+.faq-wrap > h3 {
+  color: var(--white);
+  margin-bottom: 1.5rem;
+}
+
+.faq-list {
+  border-top: 1px solid var(--obsidian-border-strong);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--obsidian-border-strong);
+}
+
+.faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-plus {
+  font-size: var(--text-body);
+  color: var(--muted-on-dark);
+  flex-shrink: 0;
+  transition: transform 180ms var(--ease-out-expo);
+}
+
+.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+  color: var(--white);
+}
+
+.faq-answer {
+  padding-bottom: 1.35rem;
+  color: var(--muted-on-dark);
+  max-width: 78ch;
+}
+
 /* ==========================================================================
-   SECTION 6 — STARK WHITE COLLISION: DIRECT ENGINEERING RFQ CONSOLE (#FFFFFF)
+   SECTION 8 — STARK WHITE COLLISION: DIRECT ENGINEERING RFQ CONSOLE (#FFFFFF)
    ========================================================================== */
 .rfq-section {
   padding-block: var(--section-py);
@@ -1193,12 +1579,13 @@ li {
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS (Desktop -> Tablet -> 390x844 Mobile)
    ========================================================================== */
-@media (max-width: 1080px) {
-  .equipment-matrix {
+@media (max-width: 1120px) {
+  .equipment-matrix,
+  .plant-ledger-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .plant-ledger-grid {
+  .codev-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1214,7 +1601,7 @@ li {
   }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 860px) {
   .main-nav,
   .header-cta {
     display: none;
@@ -1259,10 +1646,18 @@ li {
   }
 
   .equipment-matrix,
+  .apps-grid,
+  .codev-grid,
   .plant-ledger-grid,
   .form-grid-2,
-  .readout-secondary-grid {
+  .readout-secondary-grid,
+  .drawer-compare-grid {
     grid-template-columns: 1fr;
+  }
+
+  .drawer-compare-item:first-child {
+    border-right: none;
+    border-bottom: 1px solid var(--ink);
   }
 
   .cinema-stage {
