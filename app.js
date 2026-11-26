@@ -1,484 +1,283 @@
 /* ==========================================================================
-   MAZELU MONOCHROME TITAN — V5 COMPLETE INDUSTRIAL ENGINE
-   100% Data-Driven Localization (ZH / EN / VI / UK — Zero Mixed Strings)
-   + 12-Series Division Filter & Technical Sheet Drawer
-   + GSAP ScrollTrigger Pinned 3D Cutaway Choreography
-   + Interactive Thermal Pre-Sizing Workbench & Direct RFQ Builder
+   MAZELU V6 — interaction layer
+   - Data-driven localisation (ZH / EN / VI / UK)
+   - Product tabs (featured / division / all) + accessible spec drawer
+   - Click-driven engineering panel (no scroll pinning → no blank voids)
+   - Thermal pre-sizing with <select> picker (no overflowing radio bar)
+   - Lazy video, progressive reveal, RFQ mailto / copy
    ========================================================================== */
-
 (function () {
   "use strict";
 
-  const DATA = window.MAZELU_DATA || {};
-  let currentLang = "en";
-  let currentDivision = "all";
-  let currentPhotoMode = "studio";
-  let activeAnatomyIdx = 0;
-  let activeDrawerProductId = null;
-  let latestCalcSummary = "";
+  var DATA = window.MAZELU_DATA || {};
+  var LANGS = ["zh", "en", "vi", "uk"];
+  var FEATURED = ["sphe", "acc", "pve", "h2e", "srh", "stc"];
+  var PROC_SHOW = [2, 1, 0, 4];
+  var VIDEO_CAPTION = {
+    zh: "无锡胡埭厂区航拍与车间实拍 · 下料、螺旋板卷制、吊装与焊接",
+    en: "Aerial and shop-floor footage from Hudai, Wuxi · cutting, spiral rolling, lifting and welding",
+    vi: "Flycam và cảnh quay thực tế tại xưởng Hồ Đại, Vô Tích · cắt, cuộn tấm xoắn, cẩu lắp và hàn",
+    uk: "Аерозйомка та зйомка цеху в Худаї, Усі · розкрій, навивання спіралі, монтаж і зварювання"
+  };
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var LAZY = /[?&]static=1/.test(location.search) ? "eager" : "lazy";
+  var state = { lang: "zh", tab: "featured", eng: 0, drawerId: null, photo: "studio", lastFocus: null, calcSummary: "" };
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var d = function () { return DATA[state.lang] || DATA.en; };
 
-  function dict() {
-    return DATA[currentLang] || DATA.en;
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
+  var ARROW = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h9M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5"/></svg>';
 
-  function esc(str) {
-    const div = document.createElement("div");
-    div.textContent = str == null ? "" : String(str);
-    return div.innerHTML;
+  /* ---------------- Header ---------------- */
+  var header = $("site-header");
+  var menuBtn = $("menu-btn");
+  function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  function setMenu(open) {
+    header.classList.toggle("nav-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? d().menu_close : d().menu_open);
   }
+  menuBtn.addEventListener("click", function () { setMenu(!header.classList.contains("nav-open")); });
+  document.querySelectorAll("#main-nav a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 900) setMenu(false); });
 
-  /* ------------------------------------------------------------------------
-     1. Header Scroll & Mobile Navigation
-     ------------------------------------------------------------------------ */
-  const header = document.getElementById("site-header");
-  const mobileBtn = document.getElementById("mobile-menu-btn");
-  const mainNav = document.getElementById("main-nav");
-
-  function syncHeaderScroll() {
-    if (header) header.classList.toggle("is-scrolled", window.scrollY > 28);
-  }
-  window.addEventListener("scroll", syncHeaderScroll, { passive: true });
-  syncHeaderScroll();
-
-  if (mobileBtn && header && mainNav) {
-    mobileBtn.addEventListener("click", () => {
-      const open = header.classList.toggle("nav-open");
-      mobileBtn.setAttribute("aria-expanded", String(open));
-    });
-    mainNav.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => {
-        header.classList.remove("nav-open");
-        mobileBtn.setAttribute("aria-expanded", "false");
+  /* current-section highlight */
+  if ("IntersectionObserver" in window) {
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll("#main-nav a"));
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(function (a) { a.classList.toggle("is-current", a.getAttribute("href") === "#" + e.target.id); });
       });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ["products", "applications", "sizing", "plant"].forEach(function (id) { var el = $(id); if (el) spy.observe(el); });
+  }
+
+  /* ---------------- Products ---------------- */
+  function productList() {
+    var all = d().products || [];
+    if (state.tab === "all") return all;
+    if (state.tab === "featured") return FEATURED.map(function (id) { return all.find(function (p) { return p.id === id; }); }).filter(Boolean);
+    return all.filter(function (p) { return p.div === state.tab; });
+  }
+
+  function renderProducts() {
+    var grid = $("product-grid");
+    var list = productList();
+    var wideFirst = list.length % 3 === 1 && list.length > 1;
+    grid.classList.toggle("cols-2", list.length === 2);
+    grid.innerHTML = list.map(function (p, i) {
+      var wide = wideFirst && i === 0;
+      return '<article class="product-card' + (wide ? " is-wide" : "") + '" style="animation-delay:' + Math.min(i * 50, 300) + 'ms">' +
+        '<div class="product-media"><img src="' + esc(p.studio) + '" alt="' + esc(p.name) + '" width="1200" height="900" loading="' + LAZY + '" decoding="async"></div>' +
+        '<div class="product-body">' +
+          '<span class="product-code tabular">' + esc(p.code) + '</span>' +
+          '<h3>' + esc(p.name) + '</h3>' +
+          '<p>' + esc(p.summary) + '</p>' +
+          '<button type="button" class="product-link" data-open="' + esc(p.id) + '">' + esc(d().btn_inspect) + ARROW + '</button>' +
+        '</div></article>';
+    }).join("");
+  }
+
+  $("product-tabs").addEventListener("click", function (e) {
+    var btn = e.target.closest(".tab");
+    if (!btn) return;
+    state.tab = btn.getAttribute("data-tab");
+    document.querySelectorAll("#product-tabs .tab").forEach(function (t) {
+      var on = t === btn;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", String(on));
+    });
+    renderProducts();
+  });
+  $("product-tabs").addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("#product-tabs .tab"));
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    n.focus(); n.click();
+  });
+  $("product-grid").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-open]");
+    if (btn) openDrawer(btn.getAttribute("data-open"), btn);
+  });
+
+  /* ---------------- Drawer ---------------- */
+  var drawer = $("spec-drawer");
+  var backdrop = $("drawer-backdrop");
+
+  function fillDrawer() {
+    var p = (d().products || []).find(function (x) { return x.id === state.drawerId; });
+    if (!p) return;
+    $("drawer-code").textContent = p.code;
+    $("drawer-title").textContent = p.name;
+    $("drawer-summary").textContent = p.summary;
+    $("drawer-subtypes").textContent = p.subtypes || "";
+    $("drawer-materials").textContent = p.materials || "";
+    $("drawer-duties").textContent = p.duties || "";
+    $("drawer-qa").textContent = p.qa || "";
+    $("drawer-specs").innerHTML = (p.specs || []).map(function (r) {
+      return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
+    }).join("");
+    setPhoto(state.photo, p);
+  }
+
+  function setPhoto(mode, p) {
+    p = p || (d().products || []).find(function (x) { return x.id === state.drawerId; });
+    if (!p) return;
+    state.photo = mode;
+    var img = $("drawer-img");
+    img.src = mode === "shop" ? p.shop : p.studio;
+    img.alt = p.name;
+    $("drawer-cap").textContent = mode === "shop" ? d().drawer_shop_cap : d().drawer_studio_cap;
+    document.querySelectorAll(".seg-btn").forEach(function (b) {
+      var on = b.getAttribute("data-photo") === mode;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-checked", String(on));
     });
   }
+  document.querySelectorAll(".seg-btn").forEach(function (b) {
+    b.addEventListener("click", function () { setPhoto(b.getAttribute("data-photo")); });
+  });
 
-  /* ------------------------------------------------------------------------
-     2. Render Dynamic Sections From Validated Dictionary (100% Coverage)
-     ------------------------------------------------------------------------ */
-  function renderAnatomyTabs(d) {
-    const wrap = document.getElementById("anatomy-layers");
-    if (!wrap || !d.anat_steps) return;
-    wrap.innerHTML = d.anat_steps
-      .map(
-        (st, idx) => `
-      <button type="button" class="anatomy-step ${idx === activeAnatomyIdx ? "is-active" : ""}" role="tab" aria-selected="${idx === activeAnatomyIdx}" data-step="${idx}">
-        <h3>${esc(st.h)}</h3>
-        <p>${esc(st.p)}</p>
-        <span class="anatomy-step-spec tabular">${esc(st.s)}</span>
-      </button>`
-      )
-      .join("");
-
-    wrap.querySelectorAll(".anatomy-step").forEach((btn) => {
-      btn.addEventListener("click", () => setActiveAnatomy( parseInt(btn.getAttribute("data-step"), 10) || 0, true ));
-    });
-  }
-
-  function renderCatalog(d) {
-    const grid = document.getElementById("equipment-matrix");
-    if (!grid || !d.products) return;
-
-    const list = d.products.filter((p) => currentDivision === "all" || p.div === currentDivision);
-    grid.innerHTML = list
-      .map((p) => {
-        const imgSrc = currentPhotoMode === "shop" ? p.shop : p.studio;
-        const rowsHtml = p.specs
-          .map(
-            (r) => `<div class="spec-row"><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`
-          )
-          .join("");
-        return `
-        <article class="equipment-cell" data-prod-id="${esc(p.id)}">
-          <div class="equipment-figure">
-            <img src="${esc(imgSrc)}" alt="${esc(p.name)}" width="954" height="640" loading="lazy">
-          </div>
-          <div class="equipment-body">
-            <h3>${esc(p.name)}</h3>
-            <p class="equipment-desc">${esc(p.summary)}</p>
-            <dl class="spec-ledger tabular">${rowsHtml}</dl>
-            <button type="button" class="cell-action-link" data-open-drawer="${esc(p.id)}">${esc(d.btn_inspect)}</button>
-          </div>
-        </article>`;
-      })
-      .join("");
-
-    grid.querySelectorAll("[data-open-drawer]").forEach((btn) => {
-      btn.addEventListener("click", () => openSpecDrawer(btn.getAttribute("data-open-drawer")));
-    });
-
-    if (window.ScrollTrigger) {
-      window.ScrollTrigger.refresh();
-    }
-  }
-
-  function renderApplicationsAndLedger(d) {
-    const appsGrid = document.getElementById("apps-grid");
-    if (appsGrid && d.apps_cards) {
-      appsGrid.innerHTML = d.apps_cards
-        .map(
-          (c) => `
-        <article class="app-card">
-          <img src="${esc(c.img)}" alt="${esc(c.h)}" width="960" height="640" loading="lazy">
-          <div class="app-card-body">
-            <span class="app-card-meta">${esc(c.tag)}</span>
-            <h3>${esc(c.h)}</h3>
-            <p>${esc(c.p)}</p>
-          </div>
-        </article>`
-        )
-        .join("");
-    }
-
-    const ledgerTable = document.getElementById("project-ledger-table");
-    if (ledgerTable && d.ledger_cols && d.ledger_rows) {
-      ledgerTable.querySelector("thead").innerHTML =
-        "<tr>" + d.ledger_cols.map((col) => `<th scope="col">${esc(col)}</th>`).join("") + "</tr>";
-      ledgerTable.querySelector("tbody").innerHTML = d.ledger_rows
-        .map(
-          (row) =>
-            "<tr>" +
-            row.map((cell, idx) => (idx === 0 ? `<td><strong>${esc(cell)}</strong></td>` : `<td>${esc(cell)}</td>`)).join("") +
-            "</tr>"
-        )
-        .join("");
-    }
-  }
-
-  function renderCraftAndCodev(d) {
-    const bondTable = document.getElementById("bonding-table");
-    if (bondTable && d.bond_cols && d.bond_rows) {
-      bondTable.querySelector("thead").innerHTML =
-        "<tr>" + d.bond_cols.map((col) => `<th scope="col">${esc(col)}</th>`).join("") + "</tr>";
-      bondTable.querySelector("tbody").innerHTML = d.bond_rows
-        .map(
-          (row) =>
-            "<tr>" +
-            row.map((cell, idx) => (idx === 0 ? `<td><strong>${esc(cell)}</strong></td>` : `<td>${esc(cell)}</td>`)).join("") +
-            "</tr>"
-        )
-        .join("");
-    }
-
-    const codevGrid = document.getElementById("codev-grid");
-    if (codevGrid && d.codev_steps) {
-      codevGrid.innerHTML = d.codev_steps
-        .map(
-          (st) => `
-        <article class="codev-step">
-          <h3>${esc(st[0])}</h3>
-          <p>${esc(st[1])}</p>
-        </article>`
-        )
-        .join("");
-    }
-  }
-
-  function renderPlantAndFaq(d) {
-    const plantGrid = document.getElementById("plant-ledger-grid");
-    if (plantGrid && d.procs) {
-      plantGrid.innerHTML = d.procs
-        .map(
-          (pr) => `
-        <article class="plant-ledger-item">
-          <img src="${esc(pr.img)}" alt="${esc(pr.h)}" width="800" height="540" loading="lazy">
-          <div class="plant-ledger-copy">
-            <h3>${esc(pr.h)}</h3>
-            <p>${esc(pr.p)}</p>
-          </div>
-        </article>`
-        )
-        .join("");
-    }
-
-    const faqList = document.getElementById("faq-list");
-    if (faqList && d.faqs) {
-      faqList.innerHTML = d.faqs
-        .map(
-          (item, i) => `
-        <details class="faq-item" ${i === 0 ? "open" : ""}>
-          <summary>
-            <span>${esc(item.q)}</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </summary>
-          <p class="faq-answer">${esc(item.a)}</p>
-        </details>`
-        )
-        .join("");
-    }
-  }
-
-  function renderCalculatorOptions(d) {
-    document.querySelectorAll("[data-equip-lbl]").forEach((span) => {
-      const k = span.getAttribute("data-equip-lbl");
-      if (d.equip_names && d.equip_names[k]) {
-        span.textContent = d.equip_names[k];
-      }
-    });
-
-    const medSel = document.getElementById("calc-medium");
-    if (medSel && d.med_options) {
-      const prev = medSel.value || "water";
-      medSel.innerHTML = Object.keys(d.med_options)
-        .map((k) => `<option value="${esc(k)}">${esc(d.med_options[k])}</option>`)
-        .join("");
-      medSel.value = d.med_options[prev] ? prev : "water";
-    }
-
-    const alloySel = document.getElementById("calc-alloy");
-    if (alloySel && d.alloy_options) {
-      const prev = alloySel.value || "SS316L";
-      alloySel.innerHTML = Object.keys(d.alloy_options)
-        .map((k) => `<option value="${esc(k)}">${esc(d.alloy_options[k])}</option>`)
-        .join("");
-      alloySel.value = d.alloy_options[prev] ? prev : "SS316L";
-    }
-  }
-
-  function applyLanguage(lang) {
-    currentLang = DATA[lang] ? lang : "en";
-    const d = dict();
-    document.documentElement.lang = currentLang;
-
-    document.title = d.meta_title;
-    const metaDesc = document.getElementById("meta-desc");
-    if (metaDesc) metaDesc.setAttribute("content", d.meta_desc);
-
-    document.querySelectorAll("[data-k]").forEach((el) => {
-      const k = el.getAttribute("data-k");
-      if (d[k]) el.textContent = d[k];
-    });
-
-    /* Placeholders */
-    const phMap = [
-      ["rfq-name", "f_name_ph"],
-      ["rfq-company", "f_company_ph"],
-      ["rfq-email", "f_email_ph"],
-      ["rfq-phone", "f_phone_ph"],
-      ["rfq-specs", "f_specs_ph"]
-    ];
-    phMap.forEach(([id, key]) => {
-      const el = document.getElementById(id);
-      if (el && d[key]) el.setAttribute("placeholder", d[key]);
-    });
-
-    renderAnatomyTabs(d);
-    renderCatalog(d);
-    renderApplicationsAndLedger(d);
-    renderCraftAndCodev(d);
-    renderPlantAndFaq(d);
-    renderCalculatorOptions(d);
-    computeThermalEstimate();
-
-    if (activeDrawerProductId) {
-      populateDrawerContent(activeDrawerProductId);
-    }
-
-    const videoEl = document.getElementById("plant-video");
-    const videoBtn = document.getElementById("video-toggle");
-    if (videoEl && videoBtn) {
-      videoBtn.textContent = videoEl.paused ? d.video_play : d.video_pause;
-    }
-
-    const langSelect = document.getElementById("lang-switcher");
-    if (langSelect && langSelect.value !== currentLang) {
-      langSelect.value = currentLang;
-    }
-
-    const url = new URL(window.location.href);
-    url.searchParams.set("lang", currentLang);
-    window.history.replaceState({}, "", url.toString());
-  }
-
-  /* ------------------------------------------------------------------------
-     3. Slide-Over Technical Sheet Drawer
-     ------------------------------------------------------------------------ */
-  const drawer = document.getElementById("spec-drawer");
-  const backdrop = document.getElementById("drawer-backdrop");
-  const drawerCloseBtn = document.getElementById("drawer-close-btn");
-  const drawerQuoteBtn = document.getElementById("drawer-quote-btn");
-  const drawerCalcBtn = document.getElementById("drawer-calc-btn");
-
-  function populateDrawerContent(prodId) {
-    const d = dict();
-    const prod = (d.products || []).find((x) => x.id === prodId);
-    if (!prod) return;
-
-    document.getElementById("drawer-code").textContent = prod.code;
-    document.getElementById("drawer-title").textContent = prod.name;
-    document.getElementById("drawer-summary").textContent = prod.summary;
-    const imgSt = document.getElementById("drawer-img-studio");
-    const imgSh = document.getElementById("drawer-img-shop");
-    imgSt.src = prod.studio;
-    imgSt.alt = prod.name;
-    imgSh.src = prod.shop;
-    imgSh.alt = prod.name;
-    document.getElementById("drawer-subtypes").textContent = prod.subtypes;
-    document.getElementById("drawer-materials").textContent = prod.materials;
-    document.getElementById("drawer-duties").textContent = prod.duties;
-    document.getElementById("drawer-qa").textContent = prod.qa;
-  }
-
-  function openSpecDrawer(prodId) {
-    activeDrawerProductId = prodId;
-    populateDrawerContent(prodId);
-    if (drawer && backdrop) {
+  function openDrawer(id, opener) {
+    state.drawerId = id;
+    state.photo = "studio";
+    state.lastFocus = opener || document.activeElement;
+    fillDrawer();
+    drawer.hidden = false;
+    backdrop.hidden = false;
+    document.documentElement.classList.add("is-locked");
+    requestAnimationFrame(function () {
       drawer.classList.add("is-open");
       backdrop.classList.add("is-open");
-      drawer.setAttribute("aria-hidden", "false");
-      backdrop.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      if (drawerCloseBtn) drawerCloseBtn.focus();
-    }
+      $("drawer-close-btn").focus({ preventScroll: true });
+    });
+    drawer.querySelector(".drawer-scroll").scrollTop = 0;
   }
 
-  function closeSpecDrawer() {
-    activeDrawerProductId = null;
-    if (drawer && backdrop) {
-      drawer.classList.remove("is-open");
-      backdrop.classList.remove("is-open");
-      drawer.setAttribute("aria-hidden", "true");
-      backdrop.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-    }
+  function closeDrawer(restoreFocus) {
+    if (!state.drawerId) return;
+    state.drawerId = null;
+    drawer.classList.remove("is-open");
+    backdrop.classList.remove("is-open");
+    document.documentElement.classList.remove("is-locked");
+    var done = function () { if (!state.drawerId) { drawer.hidden = true; backdrop.hidden = true; } };
+    if (reduced) done(); else setTimeout(done, 430);
+    if (restoreFocus !== false && state.lastFocus && document.contains(state.lastFocus)) state.lastFocus.focus({ preventScroll: true });
   }
 
-  if (drawerCloseBtn) drawerCloseBtn.addEventListener("click", closeSpecDrawer);
-  if (backdrop) backdrop.addEventListener("click", closeSpecDrawer);
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && activeDrawerProductId) closeSpecDrawer();
+  $("drawer-close-btn").addEventListener("click", function () { closeDrawer(); });
+  backdrop.addEventListener("click", function () { closeDrawer(); });
+  document.addEventListener("keydown", function (e) {
+    if (!state.drawerId) return;
+    if (e.key === "Escape") { closeDrawer(); return; }
+    if (e.key === "Tab") {
+      var f = drawer.querySelectorAll("button, [href], input, select, textarea");
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
 
-  if (drawerQuoteBtn) {
-    drawerQuoteBtn.addEventListener("click", () => {
-      const d = dict();
-      const prod = (d.products || []).find((x) => x.id === activeDrawerProductId);
-      closeSpecDrawer();
-      const rfqSpecs = document.getElementById("rfq-specs");
-      if (prod && rfqSpecs) {
-        rfqSpecs.value = `[${prod.code}] ${prod.name}\n` + (rfqSpecs.value || "");
-      }
-      const rfqEl = document.getElementById("rfq");
-      if (rfqEl) rfqEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-    });
+  function scrollToId(id) {
+    var el = $(id);
+    if (el) el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
   }
 
-  if (drawerCalcBtn) {
-    drawerCalcBtn.addEventListener("click", () => {
-      const d = dict();
-      const prod = (d.products || []).find((x) => x.id === activeDrawerProductId);
-      closeSpecDrawer();
-      if (prod && prod.calc_key) {
-        const r = document.querySelector(`input[name="calc-equip"][value="${prod.calc_key}"]`);
-        if (r) {
-          r.checked = true;
-          const medSel = document.getElementById("calc-medium");
-          if (medSel) {
-            if (prod.calc_key === "fgap" || prod.calc_key === "srh" || prod.calc_key === "acc") {
-              medSel.value = "air";
-            } else if (prod.calc_key === "sphe") {
-              medSel.value = "slurry";
-            } else {
-              medSel.value = "water";
-            }
-          }
-          computeThermalEstimate();
-        }
-      }
-      const sizingEl = document.getElementById("sizing");
-      if (sizingEl) sizingEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     4. Division & Photo Mode Segmented Filters
-     ------------------------------------------------------------------------ */
-  document.querySelectorAll('input[name="div-filter"]').forEach((r) => {
-    r.addEventListener("change", (e) => {
-      currentDivision = e.target.value;
-      renderCatalog(dict());
-    });
+  $("drawer-quote-btn").addEventListener("click", function () {
+    var p = (d().products || []).find(function (x) { return x.id === state.drawerId; });
+    closeDrawer(false);
+    var ta = $("rfq-specs");
+    if (p && ta && ta.value.indexOf("[" + p.code + "]") === -1) ta.value = "[" + p.code + "] " + p.name + "\n" + ta.value;
+    scrollToId("rfq");
   });
 
-  document.querySelectorAll('input[name="photo-mode"]').forEach((r) => {
-    r.addEventListener("change", (e) => {
-      currentPhotoMode = e.target.value;
-      renderCatalog(dict());
-    });
+  $("drawer-calc-btn").addEventListener("click", function () {
+    var p = (d().products || []).find(function (x) { return x.id === state.drawerId; });
+    closeDrawer(false);
+    if (p && p.calc_key && d().equip_names && d().equip_names[p.calc_key]) {
+      $("calc-equip").value = p.calc_key;
+      var med = $("calc-medium");
+      if (["fgap", "srh", "acc", "coil"].indexOf(p.calc_key) > -1) med.value = "air";
+      else if (p.calc_key === "sphe") med.value = "slurry";
+      else med.value = "water";
+      compute();
+    }
+    scrollToId("sizing");
   });
 
-  /* ------------------------------------------------------------------------
-     5. 3D Cutaway Anatomy Choreography (GSAP ScrollTrigger + Tabs)
-     ------------------------------------------------------------------------ */
-  const reticleNodes = Array.from(document.querySelectorAll(".reticle-node"));
-  const cutawayImg = document.getElementById("cutaway-image");
-
-  function setActiveAnatomy(idx, force) {
-    const clamped = Math.max(0, Math.min(2, idx));
-    if (!force && clamped === activeAnatomyIdx) return;
-    activeAnatomyIdx = clamped;
-
-    document.querySelectorAll(".anatomy-step").forEach((btn, i) => {
-      const active = i === clamped;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
+  /* ---------------- Engineering ---------------- */
+  function renderEng() {
+    var steps = d().anat_steps || [];
+    $("eng-steps").innerHTML = steps.map(function (s, i) {
+      var on = i === state.eng;
+      return '<button type="button" class="eng-step' + (on ? " is-active" : "") + '" role="tab" aria-selected="' + on + '" data-step="' + i + '">' +
+        '<h3>' + esc(s.h) + '</h3>' +
+        '<div class="eng-detail"><div><p>' + esc(s.p) + '</p><span class="spec">' + esc(s.s) + '</span></div></div></button>';
+    }).join("");
+  }
+  var ORIGINS = ["45% 52%", "62% 35%", "30% 16%"];
+  function setEng(i) {
+    state.eng = i;
+    document.querySelectorAll(".eng-step").forEach(function (b, j) {
+      b.classList.toggle("is-active", j === i);
+      b.setAttribute("aria-selected", String(j === i));
     });
+    document.querySelectorAll(".reticle-node").forEach(function (n, j) { n.classList.toggle("is-active", j === i); });
+    var img = $("cutaway-image");
+    if (img && !reduced) { img.style.transformOrigin = ORIGINS[i]; img.style.transform = i === 0 ? "scale(1)" : "scale(1.06)"; }
+  }
+  $("eng-steps").addEventListener("click", function (e) {
+    var b = e.target.closest(".eng-step");
+    if (b) setEng(parseInt(b.getAttribute("data-step"), 10) || 0);
+  });
 
-    reticleNodes.forEach((node, i) => {
-      node.classList.toggle("is-active", i === clamped);
-    });
-
-    if (cutawayImg && !reducedMotion) {
-      const scales = [1.0, 1.045, 1.02];
-      const origins = ["45% 52%", "62% 35%", "32% 18%"];
-      cutawayImg.style.transformOrigin = origins[clamped] || "50% 50%";
-      cutawayImg.style.transition = "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)";
-      cutawayImg.style.transform = `scale(${scales[clamped] || 1})`;
-    }
+  /* ---------------- Applications / co-dev / tables ---------------- */
+  function renderApps() {
+    var x = d();
+    $("app-grid").innerHTML = (x.apps_cards || []).map(function (c) {
+      return '<article class="app-card reveal"><div class="app-media"><img src="' + esc(c.img) + '" alt="' + esc(c.h) + '" width="1440" height="960" loading="' + LAZY + '" decoding="async"></div>' +
+        '<span class="app-tag">' + esc(c.tag) + '</span><h3>' + esc(c.h) + '</h3><p>' + esc(c.p) + '</p></article>';
+    }).join("");
+    $("codev-steps").innerHTML = (x.codev_steps || []).map(function (s) {
+      return "<li><h4>" + esc(s[0]) + "</h4><p>" + esc(s[1]) + "</p></li>";
+    }).join("");
+    table("ledger-table", x.ledger_cols, x.ledger_rows);
+    table("bond-table", x.bond_cols, x.bond_rows);
+  }
+  function table(id, cols, rows) {
+    var t = $(id);
+    if (!t || !cols || !rows) return;
+    t.querySelector("thead").innerHTML = "<tr>" + cols.map(function (c) { return '<th scope="col">' + esc(c) + "</th>"; }).join("") + "</tr>";
+    t.querySelector("tbody").innerHTML = rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("");
   }
 
-  function initMotion() {
-    if (reducedMotion) return;
-    if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
-      window.gsap.registerPlugin(window.ScrollTrigger);
-      const mm = window.gsap.matchMedia();
-      mm.add("(min-width: 1121px)", () => {
-        window.ScrollTrigger.create({
-          trigger: "#anatomy-pin-stage",
-          start: "top 15%",
-          end: "+=680",
-          pin: true,
-          scrub: 0.6,
-          onUpdate: (self) => {
-            setActiveAnatomy(Math.min(2, Math.floor(self.progress * 3)), false);
-          }
-        });
-      });
-
-      const heroImg = document.getElementById("hero-image");
-      if (heroImg) {
-        window.gsap.to(heroImg, {
-          yPercent: 10,
-          scale: 1.04,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".hero-stage",
-            start: "top top",
-            end: "bottom top",
-            scrub: true
-          }
-        });
-      }
-    }
+  /* ---------------- Plant / FAQ ---------------- */
+  function renderPlant() {
+    var x = d();
+    var procs = x.procs || [];
+    $("proc-grid").innerHTML = PROC_SHOW.map(function (i) { return procs[i]; }).filter(Boolean).map(function (p) {
+      return '<article class="proc-card reveal"><div class="proc-media"><img src="' + esc(p.img) + '" alt="' + esc(p.h) + '" width="1200" height="800" loading="' + LAZY + '" decoding="async"></div><h3>' + esc(p.h) + "</h3><p>" + esc(p.p) + "</p></article>";
+    }).join("");
+    $("faq-list").innerHTML = (x.faqs || []).map(function (f) {
+      return '<details class="faq-item"><summary><span>' + esc(f.q) + '</span><i aria-hidden="true"></i></summary><p>' + esc(f.a) + "</p></details>";
+    }).join("");
   }
 
-  /* ------------------------------------------------------------------------
-     6. First-Order Thermal Sizing Engine (100% Localized)
-     ------------------------------------------------------------------------ */
-  const CP_MAP = { water: 4.18, slurry: 3.65, oil: 2.05, air: 1.05 };
-  const U_MATRIX = {
+  /* ---------------- Sizing ---------------- */
+  var CP = { water: 4.18, slurry: 3.65, oil: 2.05, air: 1.05 };
+  var U = {
     sphe: { water: 1150, slurry: 760, oil: 420, air: 65 },
     stc: { water: 980, slurry: 520, oil: 360, air: 55 },
     srh: { water: 95, slurry: 75, oil: 70, air: 48 },
@@ -486,204 +285,182 @@
     fgap: { water: 85, slurry: 70, oil: 65, air: 42 },
     acc: { water: 62, slurry: 52, oil: 48, air: 38 }
   };
-
-  const flowInput = document.getElementById("calc-flow");
-  const tinInput = document.getElementById("calc-tin");
-  const toutInput = document.getElementById("calc-tout");
-  const lmtdInput = document.getElementById("calc-lmtd");
-  const mediumSelect = document.getElementById("calc-medium");
-  const alloySelect = document.getElementById("calc-alloy");
-
-  function computeThermalEstimate() {
-    if (!flowInput || !tinInput || !toutInput || !lmtdInput || !mediumSelect || !alloySelect) return;
-    const d = dict();
-    const checked = document.querySelector('input[name="calc-equip"]:checked');
-    const equip = checked ? checked.value : "sphe";
-    const medium = mediumSelect.value || "water";
-    const alloyKey = alloySelect.value || "SS316L";
-
-    const massFlow = Math.max(10, parseFloat(flowInput.value) || 0);
-    const tIn = parseFloat(tinInput.value) || 0;
-    const tOut = parseFloat(toutInput.value) || 0;
-    const deltaT = Math.max(1, Math.abs(tIn - tOut));
-    const lmtd = Math.max(2, parseFloat(lmtdInput.value) || 15);
-
-    const cp = CP_MAP[medium] || 4.18;
-    const dutyKW = (massFlow * cp * deltaT) / 3600;
-    const kcalH = dutyKW * 859.845;
-    const uVal = (U_MATRIX[equip] && U_MATRIX[equip][medium]) || 600;
-    const areaM2 = Math.max(1.5, (dutyKW * 1000) / (uVal * lmtd));
-
-    const nf1 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-    const nf0 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
-
-    document.getElementById("out-duty").textContent = `${nf1.format(dutyKW)}\u00A0kW`;
-    document.getElementById("out-area").textContent = `${nf1.format(areaM2)}\u00A0m²`;
-    document.getElementById("out-kcal").textContent = `${nf0.format(kcalH)}\u00A0kcal/h`;
-
-    const modelLabel = (d.equip_names && d.equip_names[equip]) || equip.toUpperCase();
-    const alloyLabel = (d.alloy_options && d.alloy_options[alloyKey]) || alloyKey;
-    const recEl = document.getElementById("out-recommendation");
-    if (recEl && d.calc_rec_tpl) {
-      recEl.textContent = d.calc_rec_tpl
-        .replace("{u}", String(uVal))
-        .replace("{model}", modelLabel)
-        .replace("{alloy}", alloyLabel);
-    }
-
-    latestCalcSummary = [
-      `${d.calc_equip_lbl}: ${modelLabel} (${alloyLabel})`,
-      `${d.calc_medium_lbl}: ${(d.med_options && d.med_options[medium]) || medium} | ${massFlow} kg/h`,
-      `T_in ${tIn} °C -> T_out ${tOut} °C (LMTD ${lmtd} °C)`,
-      `${d.out_duty_lbl}: ${nf1.format(dutyKW)} kW (${nf0.format(kcalH)} kcal/h)`,
-      `${d.out_area_lbl}: ~${nf1.format(areaM2)} m²`
+  function fillSelect(id, map, fallback) {
+    var el = $(id);
+    if (!el || !map) return;
+    var prev = el.value || fallback;
+    el.innerHTML = Object.keys(map).map(function (k) { return '<option value="' + esc(k) + '">' + esc(map[k]) + "</option>"; }).join("");
+    el.value = map[prev] ? prev : fallback;
+  }
+  function num(id, def) { var v = parseFloat($(id).value); return isFinite(v) ? v : def; }
+  function compute() {
+    var x = d();
+    var equip = $("calc-equip").value || "sphe";
+    var medium = $("calc-medium").value || "water";
+    var alloy = $("calc-alloy").value || "SS316L";
+    var flow = Math.max(10, num("calc-flow", 12000));
+    var tin = num("calc-tin", 82), tout = num("calc-tout", 38);
+    var dT = Math.max(1, Math.abs(tin - tout));
+    var lmtd = Math.max(2, num("calc-lmtd", 18));
+    var kw = flow * (CP[medium] || 4.18) * dT / 3600;
+    var u = (U[equip] && U[equip][medium]) || 600;
+    var area = Math.max(1.5, kw * 1000 / (u * lmtd));
+    var kcal = kw * 859.845;
+    var f1 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    var f0 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+    $("out-duty").textContent = f1.format(kw) + "\u00A0kW";
+    $("out-area").textContent = f1.format(area) + "\u00A0m²";
+    $("out-kcal").textContent = f0.format(kcal) + "\u00A0kcal/h";
+    var model = (x.equip_names && x.equip_names[equip]) || equip;
+    var alloyL = (x.alloy_options && x.alloy_options[alloy]) || alloy;
+    if (x.calc_rec_tpl) $("out-recommendation").textContent = x.calc_rec_tpl.replace("{u}", String(u)).replace("{model}", model).replace("{alloy}", alloyL);
+    state.calcSummary = [
+      x.calc_equip_lbl + ": " + model + " (" + alloyL + ")",
+      x.calc_medium_lbl + ": " + ((x.med_options && x.med_options[medium]) || medium) + " | " + flow + " kg/h",
+      "T_in " + tin + " °C → T_out " + tout + " °C (LMTD " + lmtd + " °C)",
+      x.out_duty_lbl + ": " + f1.format(kw) + " kW (" + f0.format(kcal) + " kcal/h)",
+      x.out_area_lbl + ": ~" + f1.format(area) + " m²"
     ].join("\n");
   }
-
-  [flowInput, tinInput, toutInput, lmtdInput, mediumSelect, alloySelect].forEach((el) => {
-    if (el) {
-      el.addEventListener("input", computeThermalEstimate);
-      el.addEventListener("change", computeThermalEstimate);
-    }
+  ["calc-equip", "calc-medium", "calc-alloy", "calc-flow", "calc-tin", "calc-tout", "calc-lmtd"].forEach(function (id) {
+    $(id).addEventListener("input", compute);
+    $(id).addEventListener("change", compute);
   });
-  document.querySelectorAll('input[name="calc-equip"]').forEach((r) => {
-    r.addEventListener("change", computeThermalEstimate);
+  $("attach-calc-btn").addEventListener("click", function () {
+    compute();
+    var ta = $("rfq-specs");
+    ta.value = state.calcSummary + "\n" + (ta.value ? "\n" + ta.value : "");
+    scrollToId("rfq");
+    setTimeout(function () { ta.focus({ preventScroll: true }); }, reduced ? 0 : 600);
   });
 
-  const attachBtn = document.getElementById("attach-calc-btn");
-  if (attachBtn) {
-    attachBtn.addEventListener("click", () => {
-      computeThermalEstimate();
-      const rfqSpecs = document.getElementById("rfq-specs");
-      if (rfqSpecs) {
-        rfqSpecs.value = latestCalcSummary + "\n";
-        const rfqSection = document.getElementById("rfq");
-        if (rfqSection) rfqSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-        setTimeout(() => rfqSpecs.focus(), 380);
-      }
-    });
+  /* ---------------- Video (lazy, only plays in view) ---------------- */
+  var video = $("plant-video");
+  var vBtn = $("video-toggle");
+  var userPaused = reduced;
+  function loadVideo() {
+    var s = video.querySelector("source[data-src]");
+    if (s) { s.src = s.getAttribute("data-src"); s.removeAttribute("data-src"); video.load(); }
   }
+  function syncVideoBtn() { vBtn.textContent = video.paused ? d().video_play : d().video_pause; }
+  vBtn.addEventListener("click", function () {
+    loadVideo();
+    if (video.paused) { userPaused = false; video.play().catch(function () {}); }
+    else { userPaused = true; video.pause(); }
+  });
+  video.addEventListener("play", syncVideoBtn);
+  video.addEventListener("pause", syncVideoBtn);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { loadVideo(); if (!userPaused) video.play().catch(function () {}); }
+        else if (!video.paused) video.pause();
+      });
+    }, { threshold: 0.35 }).observe(video);
+  } else { loadVideo(); }
 
-  /* ------------------------------------------------------------------------
-     7. Video Control & RFQ Submission
-     ------------------------------------------------------------------------ */
-  const plantVideo = document.getElementById("plant-video");
-  const videoToggle = document.getElementById("video-toggle");
-
-  if (plantVideo && videoToggle) {
-    if (reducedMotion) {
-      plantVideo.pause();
-      plantVideo.removeAttribute("autoplay");
-    }
-    videoToggle.addEventListener("click", () => {
-      const d = dict();
-      if (plantVideo.paused) {
-        plantVideo.play();
-        videoToggle.textContent = d.video_pause;
-      } else {
-        plantVideo.pause();
-        videoToggle.textContent = d.video_play;
-      }
-    });
-  }
-
-  const rfqForm = document.getElementById("rfq-form");
-  const copyBtn = document.getElementById("copy-rfq-btn");
-  const errorBox = document.getElementById("rfq-error");
-  const statusBox = document.getElementById("rfq-status");
-
-  function buildRfqPayload() {
-    const nameEl = document.getElementById("rfq-name");
-    const compEl = document.getElementById("rfq-company");
-    const emailEl = document.getElementById("rfq-email");
-    const phoneEl = document.getElementById("rfq-phone");
-    const specsEl = document.getElementById("rfq-specs");
-
-    const name = nameEl ? nameEl.value.trim() : "";
-    const company = compEl ? compEl.value.trim() : "";
-    const email = emailEl ? emailEl.value.trim() : "";
-    const phone = phoneEl ? phoneEl.value.trim() : "";
-    const specs = specsEl ? specsEl.value.trim() : "";
-    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-    if (!name) return { valid: false, focusEl: nameEl };
-    if (!company) return { valid: false, focusEl: compEl };
-    if (!emailValid) return { valid: false, focusEl: emailEl };
-    if (!specs) return { valid: false, focusEl: specsEl };
-
-    const body = [
-      "MAZELU ENGINEERING RFQ | WUXI DIRECT FACTORY",
-      "--------------------------------------------",
-      `Contact: ${name}`,
-      `Company / Region: ${company}`,
-      `Email: ${email}`,
-      `Phone / WhatsApp / WeChat: ${phone || "N/A"}`,
-      "",
-      "Operating Parameters & Envelope:",
-      specs
-    ].join("\n");
-
+  /* ---------------- RFQ ---------------- */
+  function payload() {
+    var v = function (id) { return ($(id).value || "").trim(); };
+    var name = v("rfq-name"), company = v("rfq-company"), email = v("rfq-email"), phone = v("rfq-phone"), specs = v("rfq-specs");
+    if (!name) return { focus: "rfq-name" };
+    if (!company) return { focus: "rfq-company" };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { focus: "rfq-email" };
+    if (!specs) return { focus: "rfq-specs" };
     return {
-      valid: true,
-      subject: `Mazelu Engineering RFQ | ${company} (${name})`,
-      body
+      ok: true,
+      subject: "Mazelu RFQ | " + company + " (" + name + ")",
+      body: ["MAZELU ENGINEERING RFQ", "----------------------", "Contact: " + name, "Company / Region: " + company, "Email: " + email, "Phone / WhatsApp / WeChat: " + (phone || "N/A"), "", "Operating parameters:", specs].join("\n")
     };
   }
+  function fail(r) { $("rfq-error").textContent = d().err_required; $(r.focus).focus(); }
+  $("rfq-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var r = payload();
+    if (!r.ok) return fail(r);
+    $("rfq-error").textContent = "";
+    $("rfq-status").textContent = d().status_mailto;
+    window.location.href = "mailto:sales@wxjnhr.com?subject=" + encodeURIComponent(r.subject) + "&body=" + encodeURIComponent(r.body);
+  });
+  $("copy-rfq-btn").addEventListener("click", function () {
+    var r = payload();
+    if (!r.ok) return fail(r);
+    $("rfq-error").textContent = "";
+    var done = function () { $("rfq-status").textContent = d().status_copied; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(r.body).then(done, done);
+    else done();
+  });
 
-  if (rfqForm) {
-    rfqForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const d = dict();
-      const res = buildRfqPayload();
-      if (!res.valid) {
-        if (errorBox) errorBox.textContent = d.err_required;
-        if (res.focusEl) res.focusEl.focus();
-        return;
+  /* ---------------- Reveal ---------------- */
+  var revealIO = null;
+  var noReveal = reduced || /[?&]static=1/.test(location.search) || !("IntersectionObserver" in window);
+  if (!noReveal) {
+    document.documentElement.classList.add("reveal-on");
+    revealIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); revealIO.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+  }
+  function observeReveals() {
+    if (!revealIO) return;
+    document.querySelectorAll(".reveal:not(.is-in)").forEach(function (el) { revealIO.observe(el); });
+  }
+  document.querySelectorAll(".section-head, .eng-panel, .sizing-card, .cinema, .rfq-panel, .codev, .faq").forEach(function (el) { el.classList.add("reveal"); });
+
+  /* ---------------- Language ---------------- */
+  function applyLang(lang) {
+    state.lang = DATA[lang] ? lang : "en";
+    var x = d();
+    x.video_caption = VIDEO_CAPTION[state.lang] || x.video_caption;
+    document.documentElement.lang = state.lang;
+    if (x.meta_title) document.title = x.meta_title;
+    if (x.meta_desc) $("meta-desc").setAttribute("content", x.meta_desc);
+    document.querySelectorAll("[data-k]").forEach(function (el) {
+      var v = x[el.getAttribute("data-k")];
+      if (typeof v !== "string") return;
+      v = v.replace(/(\d) (m²|kW|mm|°C)/g, "$1\u00A0$2");
+      var tag = el.tagName;
+      if (state.lang === "zh" && (tag === "H1" || tag === "H2")) {
+        var parts = v.split(/(?<=[，。；：、])/).filter(Boolean);
+        if (parts.length > 1) { el.innerHTML = parts.map(function (s) { return '<span class="ph">' + esc(s) + "</span>"; }).join(""); return; }
       }
-      if (errorBox) errorBox.textContent = "";
-      if (statusBox) statusBox.textContent = d.status_mailto;
-      window.location.href = `mailto:sales@wxjnhr.com?subject=${encodeURIComponent(res.subject)}&body=${encodeURIComponent(res.body)}`;
+      el.textContent = v;
     });
-  }
-
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      const d = dict();
-      const res = buildRfqPayload();
-      if (!res.valid) {
-        if (errorBox) errorBox.textContent = d.err_required;
-        if (res.focusEl) res.focusEl.focus();
-        return;
-      }
-      if (errorBox) errorBox.textContent = "";
-      try {
-        await navigator.clipboard.writeText(res.body);
-      } catch (_) {}
-      if (statusBox) statusBox.textContent = d.status_copied;
+    [["rfq-name", "f_name_ph"], ["rfq-company", "f_company_ph"], ["rfq-email", "f_email_ph"], ["rfq-phone", "f_phone_ph"], ["rfq-specs", "f_specs_ph"]].forEach(function (m) {
+      if (x[m[1]]) $(m[0]).setAttribute("placeholder", x[m[1]]);
     });
+    fillSelect("calc-equip", x.equip_names, "sphe");
+    fillSelect("calc-medium", x.med_options, "water");
+    fillSelect("calc-alloy", x.alloy_options, "SS316L");
+    renderProducts();
+    renderEng();
+    setEng(state.eng);
+    renderApps();
+    renderPlant();
+    compute();
+    syncVideoBtn();
+    menuBtn.setAttribute("aria-label", header.classList.contains("nav-open") ? x.menu_close : x.menu_open);
+    if (state.drawerId) fillDrawer();
+    $("lang-switcher").value = state.lang;
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.set("lang", state.lang);
+      history.replaceState(null, "", url.pathname + url.search + url.hash);
+      localStorage.setItem("mazelu-lang", state.lang);
+    } catch (_) {}
+    observeReveals();
   }
+  $("lang-switcher").addEventListener("change", function (e) { applyLang(e.target.value); });
 
-  /* ------------------------------------------------------------------------
-     8. Initialize Language & Motion
-     ------------------------------------------------------------------------ */
-  const initParams = new URLSearchParams(window.location.search);
-  const urlLang = initParams.get("lang");
-  if (urlLang && DATA[urlLang]) {
-    applyLanguage(urlLang);
-  } else {
-    const navLang = (navigator.language || "en").slice(0, 2).toLowerCase();
-    applyLanguage(DATA[navLang] ? navLang : "en");
-  }
+  var params = new URLSearchParams(location.search);
+  var stored = null;
+  try { stored = localStorage.getItem("mazelu-lang"); } catch (_) {}
+  var nav = (navigator.language || "zh").slice(0, 2).toLowerCase();
+  var initial = [params.get("lang"), stored, nav, "zh"].find(function (l) { return l && LANGS.indexOf(l) > -1 && DATA[l]; });
+  applyLang(initial || "en");
 
-  const initDrawer = initParams.get("drawer");
-  if (initDrawer) {
-    openSpecDrawer(initDrawer);
-  }
-
-  const langSelect = document.getElementById("lang-switcher");
-  if (langSelect) {
-    langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
-  }
-
-  initMotion();
+  var tabParam = params.get("tab");
+  if (tabParam) { var tb = document.querySelector('#product-tabs [data-tab="' + tabParam + '"]'); if (tb) tb.click(); }
+  var dp = params.get("drawer");
+  if (dp) openDrawer(dp);
+  if (params.get("photo") === "shop" && dp) setPhoto("shop");
 })();

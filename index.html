@@ -1,536 +1,335 @@
 <!DOCTYPE html>
-<html lang="en" translate="no">
+<html lang="zh" translate="no">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google" content="notranslate">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#F6F7F6">
   <title id="meta-title">MAZELU | Finned-Tube, Spiral &amp; Tubular Heat Exchangers · Wuxi Direct Factory</title>
-  <meta id="meta-desc" name="description" content="Wuxi Mazelu Heat Exchange Technology Co., Ltd. designs and manufactures 12 series of finned-tube, non-clogging spiral plate, shell-and-tube, and new-energy OEM heat exchangers in Wuxi, China.">
+  <meta id="meta-desc" name="description" content="Wuxi Mazelu Heat Exchange Technology Co., Ltd. designs and manufactures finned-tube, spiral plate, shell-and-tube and new-energy OEM heat exchangers in Wuxi, China.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/v6/hero.jpg">
   <link rel="stylesheet" href="index.css">
 </head>
-<body id="top">
+<body>
   <a href="#main-content" class="skip-link" data-k="skip_link">Skip to main content</a>
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" translate="no" aria-label="MAZELU Home">
+      <a href="#top" class="brand" aria-label="MAZELU">
         <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="60" height="60" stroke="#FFFFFF" stroke-width="3"/>
-          <path d="M15 47V17H22.5L32 32.5L41.5 17H49V47H41.5V29L32 44L22.5 29V47H15Z" fill="#FFFFFF"/>
+          <rect x="3" y="3" width="58" height="58" rx="6" fill="#16191D"/>
+          <path d="M16 46V18H22.5L32 32.5L41.5 18H48V46H41.5V29.5L32 44L22.5 29.5V46H16Z" fill="#FFFFFF"/>
+          <rect x="16" y="49.5" width="32" height="3" rx="1.5" fill="#5FA897"/>
         </svg>
         <span>MAZELU</span>
       </a>
 
-      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
-        <a href="#anatomy" data-k="nav_anatomy">Thermal Anatomy</a>
-        <a href="#equipment" data-k="nav_catalog">12-Series Catalog</a>
-        <a href="#applications" data-k="nav_apps">Industry Solutions</a>
-        <a href="#engineering" data-k="nav_craft">Fin &amp; Metallurgy</a>
-        <a href="#sizing" data-k="nav_sizing">Thermal Sizing</a>
-        <a href="#plant" data-k="nav_plant">Wuxi Plant &amp; FAQ</a>
+      <nav class="main-nav" id="main-nav" aria-label="Primary">
+        <a href="#products" data-k="nav_products">产品中心</a>
+        <a href="#applications" data-k="nav_apps">行业应用</a>
+        <a href="#sizing" data-k="nav_sizing">选型初算</a>
+        <a href="#plant" data-k="nav_plant">制造实力</a>
       </nav>
 
       <div class="header-tools">
-        <div class="lang-select-wrap">
-          <select id="lang-switcher" class="lang-select" aria-label="Select interface language">
-            <option value="zh">简体中文</option>
-            <option value="en">English</option>
-            <option value="vi">Tiếng Việt</option>
-            <option value="uk">Українська</option>
+        <label class="lang-wrap">
+          <span class="visually-hidden">Language</span>
+          <select id="lang-switcher" class="lang-select">
+            <option value="zh">中文</option>
+            <option value="en">EN</option>
+            <option value="vi">VI</option>
+            <option value="uk">UK</option>
           </select>
-          <svg class="lang-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
-          </svg>
-        </div>
-        <a href="#rfq" class="header-cta" data-k="nav_cta">Submit Drawings</a>
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <path d="M2 5H16M2 9H16M2 13H16" stroke="currentColor" stroke-width="1.6"/>
-          </svg>
+        </label>
+        <a href="#rfq" class="btn btn-primary btn-sm header-cta" data-k="nav_cta">提交工况询价</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
+          <span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- SECTION 1: FULL-BLEED y=0 OBSIDIAN HERO STAGE -->
-    <section class="hero-stage surface-dark">
-      <div class="hero-backdrop">
-        <img
-          id="hero-image"
-          src="assets/mono-hero-spiral.jpg"
-          alt="Mazelu 316L stainless steel spiral plate heat exchanger on an obsidian studio stage"
-          width="1376"
-          height="768"
-          fetchpriority="high"
-        >
-      </div>
-      <div class="container hero-content">
-        <div class="hero-copy-block">
-          <h1 id="hero-headline" data-k="hero_title">Custom industrial heat transfer engineered from prototype to batch supply.</h1>
-          <p class="hero-subcopy" data-k="hero_sub">Finned-tube radiators, non-clogging spiral plate, and shell-and-tube exchangers co-developed for photovoltaic, hydrogen, waste-heat, and process plants at our 3,000 m² Wuxi Hudai facility.</p>
-          <a href="#rfq" class="btn-primary-light" id="hero-cta" data-k="hero_cta">Request Thermal &amp; Drawing Review</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: PINNED 3D CUTAWAY THERMAL ANATOMY STAGE (#000000) -->
-    <section id="anatomy" class="anatomy-section surface-dark">
-      <div class="container">
-        <div class="anatomy-header">
-          <h2 data-k="anatomy_title">Engineered from the internal flow channel outward.</h2>
-          <p data-k="anatomy_intro">Scroll or select a structural zone to inspect how Mazelu balances anti-clogging velocity, turbulent heat transfer, and pressure containment.</p>
-        </div>
-
-        <div class="anatomy-workbench" id="anatomy-pin-stage">
-          <div class="cutaway-frame">
-            <img
-              id="cutaway-image"
-              src="assets/mono-spiral-cutaway.jpg"
-              alt="90-degree 3D cutaway of Mazelu stainless steel spiral plate heat exchanger showing concentric channels and spacer studs"
-              width="1200"
-              height="896"
-              loading="lazy"
-            >
-            <svg class="cutaway-reticle" viewBox="0 0 1200 896" fill="none" aria-hidden="true">
-              <g class="reticle-node is-active" data-reticle="0">
-                <circle cx="515" cy="465" r="36" stroke="#FFFFFF" stroke-width="1.5"/>
-                <circle cx="515" cy="465" r="5" fill="#FFFFFF"/>
-                <path d="M551 465H760L810 415H1040" stroke="#FFFFFF" stroke-width="1.2"/>
-              </g>
-              <g class="reticle-node" data-reticle="1">
-                <circle cx="715" cy="315" r="34" stroke="#FFFFFF" stroke-width="1.5"/>
-                <circle cx="715" cy="315" r="5" fill="#FFFFFF"/>
-                <path d="M749 315H920L960 275H1080" stroke="#FFFFFF" stroke-width="1.2"/>
-              </g>
-              <g class="reticle-node" data-reticle="2">
-                <circle cx="332" cy="128" r="34" stroke="#FFFFFF" stroke-width="1.5"/>
-                <circle cx="332" cy="128" r="5" fill="#FFFFFF"/>
-                <path d="M366 128H590L630 168H820" stroke="#FFFFFF" stroke-width="1.2"/>
-              </g>
-            </svg>
-          </div>
-
-          <div class="anatomy-layers" id="anatomy-layers" role="tablist" aria-label="Internal exchanger architecture">
-            <!-- Populated & localized synchronously by app.js -->
+    <!-- 1 · HERO -->
+    <section class="hero" id="top">
+      <picture class="hero-media">
+        <img src="assets/v6/hero.jpg" alt="Mazelu stainless steel spiral plate heat exchanger in a daylight studio" width="2200" height="1228" fetchpriority="high">
+      </picture>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 data-k="hero_title">从样机同步开发到批量供货的非标热交换装备制造。</h1>
+          <p class="lead" data-k="hero_sub"></p>
+          <div class="hero-actions">
+            <a href="#rfq" class="btn btn-primary" data-k="hero_cta">获取热力计算与图纸评审</a>
+            <a href="#products" class="btn btn-ghost" data-k="hero_cta2">浏览产品中心</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: STARK WHITE COLLISION — 12-SERIES PRODUCT CATALOG (#FFFFFF) -->
-    <section id="equipment" class="catalog-section surface-light">
+    <!-- 2 · PRODUCTS -->
+    <section class="section" id="products">
       <div class="container">
-        <div class="section-head-split">
-          <div class="section-head-copy">
-            <h2 data-k="cat_title">Twelve heat-exchanger series across two manufacturing divisions.</h2>
-            <p data-k="cat_sub">Filter by product division, toggle between monochrome studio cutouts and unretouched Wuxi shop photos, or open any technical sheet for full specifications.</p>
-          </div>
+        <header class="section-head">
+          <h2 data-k="cat_title"></h2>
+          <p class="section-sub" data-k="cat_sub"></p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Product groups" id="product-tabs">
+          <button type="button" role="tab" class="tab is-active" aria-selected="true" data-tab="featured"><span data-k="tab_featured">精选</span></button>
+          <button type="button" role="tab" class="tab" aria-selected="false" data-tab="fin"><span data-k="div_fin">翅片管系列</span><em class="tab-count">7</em></button>
+          <button type="button" role="tab" class="tab" aria-selected="false" data-tab="ne"><span data-k="div_ne">新能源配套</span><em class="tab-count">2</em></button>
+          <button type="button" role="tab" class="tab" aria-selected="false" data-tab="heavy"><span data-k="div_heavy">螺旋板·列管·容器</span><em class="tab-count">3</em></button>
+          <button type="button" role="tab" class="tab" aria-selected="false" data-tab="all"><span data-k="div_all">全部 12 个系列</span></button>
         </div>
 
-        <div class="catalog-controls-bar">
-          <div class="segmented-wrap-scroll">
-            <div class="segmented-control" role="radiogroup" aria-label="Product division filter">
-              <label class="segmented-option">
-                <input type="radio" name="div-filter" value="all" checked>
-                <span class="segmented-label" data-k="div_all">All 12 Series</span>
-              </label>
-              <label class="segmented-option">
-                <input type="radio" name="div-filter" value="fin">
-                <span class="segmented-label" data-k="div_fin">Finned-Tube Division</span>
-              </label>
-              <label class="segmented-option">
-                <input type="radio" name="div-filter" value="ne">
-                <span class="segmented-label" data-k="div_ne">New-Energy OEM</span>
-              </label>
-              <label class="segmented-option">
-                <input type="radio" name="div-filter" value="heavy">
-                <span class="segmented-label" data-k="div_heavy">Spiral, Tubular &amp; Vessels</span>
-              </label>
+        <div class="product-grid" id="product-grid" role="tabpanel" aria-live="polite"></div>
+        <p class="fine-note" data-k="photo_note"></p>
+      </div>
+    </section>
+
+    <!-- 3 · ENGINEERING (graphite panel, click-driven, no scroll pinning) -->
+    <section class="section section-tight" id="engineering">
+      <div class="container">
+        <div class="eng-panel">
+          <div class="eng-head">
+            <h2 data-k="anatomy_title"></h2>
+            <p data-k="anatomy_intro"></p>
+          </div>
+          <div class="eng-body">
+            <figure class="eng-figure">
+              <div class="eng-clip"><img id="cutaway-image" src="assets/v6/cutaway.jpg" alt="Cutaway of a Mazelu spiral plate heat exchanger" width="1200" height="896" loading="lazy"></div>
+              <svg class="reticle" viewBox="0 0 1200 896" fill="none" aria-hidden="true">
+                <g class="reticle-node is-active" data-reticle="0"><circle cx="515" cy="465" r="34"/><circle cx="515" cy="465" r="5" class="dot"/></g>
+                <g class="reticle-node" data-reticle="1"><circle cx="715" cy="315" r="34"/><circle cx="715" cy="315" r="5" class="dot"/></g>
+                <g class="reticle-node" data-reticle="2"><circle cx="332" cy="128" r="34"/><circle cx="332" cy="128" r="5" class="dot"/></g>
+              </svg>
+              <figcaption class="eng-cap" data-k="cutaway_cap">结构示意渲染图，非实物照片</figcaption>
+            </figure>
+            <div class="eng-steps" id="eng-steps" role="tablist" aria-label="Structure"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · APPLICATIONS -->
+    <section class="section section-alt" id="applications">
+      <div class="container">
+        <header class="section-head">
+          <h2 data-k="apps_title"></h2>
+          <p class="section-sub" data-k="apps_sub"></p>
+        </header>
+
+        <div class="app-grid" id="app-grid"></div>
+        <p class="fine-note" data-k="apps_note"></p>
+
+        <div class="codev">
+          <h3 data-k="codev_title"></h3>
+          <ol class="codev-steps" id="codev-steps"></ol>
+        </div>
+
+        <div class="disclosure-list">
+          <details class="disclosure">
+            <summary><span data-k="ledger_toggle">查看脱敏项目业绩记录</span><i aria-hidden="true"></i></summary>
+            <div class="disclosure-body">
+              <p class="fine-note" data-k="ledger_note"></p>
+              <div class="table-wrap"><table class="data-table" id="ledger-table"><thead></thead><tbody></tbody></table></div>
             </div>
-          </div>
-
-          <div class="segmented-control" role="radiogroup" aria-label="Photography view mode">
-            <label class="segmented-option">
-              <input type="radio" name="photo-mode" value="studio" checked>
-              <span class="segmented-label" data-k="view_studio">Studio Cutout</span>
-            </label>
-            <label class="segmented-option">
-              <input type="radio" name="photo-mode" value="shop">
-              <span class="segmented-label" data-k="view_shop">Unretouched Shop Photo</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="equipment-matrix" id="equipment-matrix">
-          <!-- 12 Product Series rendered dynamically from MAZELU_DATA -->
+          </details>
+          <details class="disclosure">
+            <summary><span data-k="bond_toggle">翅片结合工艺对照</span><i aria-hidden="true"></i></summary>
+            <div class="disclosure-body">
+              <p class="fine-note" data-k="craft_sub"></p>
+              <div class="table-wrap"><table class="data-table" id="bond-table"><thead></thead><tbody></tbody></table></div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: STARK BLACK COLLISION — INDUSTRY SOLUTIONS & PROJECT TRACK RECORD (#000000) -->
-    <section id="applications" class="apps-section surface-dark">
+    <!-- 5 · SIZING -->
+    <section class="section" id="sizing">
       <div class="container">
-        <div class="apps-head">
-          <h2 data-k="apps_title">Proven across clean-tech OEM tools and heavy process plants.</h2>
-          <p data-k="apps_sub">Rather than waiting passively for frozen drawings, our engineers step in during your machine design or plant retrofit stage to co-optimize envelope, pressure drop, and corrosion life.</p>
-        </div>
+        <header class="section-head">
+          <h2 data-k="calc_title"></h2>
+          <p class="section-sub" data-k="calc_sub"></p>
+        </header>
 
-        <div class="apps-grid" id="apps-grid">
-          <!-- 4 Real Field Installation Showcases rendered from MAZELU_DATA -->
-        </div>
+        <div class="sizing-card">
+          <form class="sizing-form" id="sizing-form" onsubmit="return false">
+            <div class="field field-full">
+              <label for="calc-equip" data-k="calc_equip_lbl">选择目标换热器构型</label>
+              <select id="calc-equip" class="control"></select>
+            </div>
+            <div class="field">
+              <label for="calc-medium" data-k="calc_medium_lbl"></label>
+              <select id="calc-medium" class="control"></select>
+            </div>
+            <div class="field">
+              <label for="calc-alloy" data-k="calc_alloy_lbl"></label>
+              <select id="calc-alloy" class="control"></select>
+            </div>
+            <div class="field">
+              <label for="calc-flow" data-k="calc_flow_lbl"></label>
+              <input id="calc-flow" class="control tabular" type="number" inputmode="decimal" min="50" max="500000" step="50" value="12000">
+            </div>
+            <div class="field">
+              <label for="calc-lmtd" data-k="calc_lmtd_lbl"></label>
+              <input id="calc-lmtd" class="control tabular" type="number" inputmode="decimal" min="2" max="260" step="1" value="18">
+            </div>
+            <div class="field">
+              <label for="calc-tin" data-k="calc_tin_lbl"></label>
+              <input id="calc-tin" class="control tabular" type="number" inputmode="decimal" min="-40" max="500" step="1" value="82">
+            </div>
+            <div class="field">
+              <label for="calc-tout" data-k="calc_tout_lbl"></label>
+              <input id="calc-tout" class="control tabular" type="number" inputmode="decimal" min="-40" max="500" step="1" value="38">
+            </div>
+          </form>
 
-        <div class="ledger-wrap">
-          <div class="ledger-head">
-            <h3 data-k="ledger_title">Desensitized OEM &amp; export project track record</h3>
-            <p data-k="ledger_note">Client names are withheld under NDA; matching thermal calculations and inspection templates can be reviewed during technical discussions.</p>
-          </div>
-          <div class="table-scroll">
-            <table class="arch-table tabular" id="project-ledger-table">
-              <thead></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: STARK WHITE COLLISION — FINNED-TUBE BONDING CRAFT & 5-GATE OEM WORKFLOW (#FFFFFF) -->
-    <section id="engineering" class="craft-section surface-light">
-      <div class="container">
-        <div class="section-head-split">
-          <div class="section-head-copy">
-            <h2 data-k="craft_title">Finned-tube bonding craft &amp; five-step OEM co-development.</h2>
-            <p data-k="craft_sub">Tube alloy governs corrosion and pressure life; fin alloy governs area cost and galvanic compatibility; bonding method governs contact resistance and thermal-shock ceiling.</p>
-          </div>
-        </div>
-
-        <div class="table-scroll table-scroll--light">
-          <table class="arch-table arch-table--light" id="bonding-table">
-            <thead></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-
-        <div class="codev-wrap">
-          <h3 data-k="codev_title">Five-gate synchronous OEM development workflow</h3>
-          <div class="codev-grid" id="codev-grid">
-            <!-- 5-gate workflow steps rendered from MAZELU_DATA -->
+          <div class="readout" aria-live="polite">
+            <span class="readout-label" data-k="out_duty_lbl"></span>
+            <div class="readout-figure tabular" id="out-duty">613.1 kW</div>
+            <div class="readout-grid">
+              <div><span class="readout-label" data-k="out_area_lbl"></span><div class="readout-value tabular" id="out-area">29.6 m²</div></div>
+              <div><span class="readout-label" data-k="out_kcal_lbl"></span><div class="readout-value tabular" id="out-kcal">527,142 kcal/h</div></div>
+            </div>
+            <p class="readout-note" id="out-recommendation"></p>
+            <button type="button" class="btn btn-accent-light" id="attach-calc-btn" data-k="btn_attach_rfq"></button>
+            <p class="readout-disclaimer" data-k="calc_disclaimer"></p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 6: ARCHITECTURAL PAPER — INTERACTIVE THERMAL PRE-SIZING WORKBENCH (#F4F4F5) -->
-    <section id="sizing" class="sizing-section surface-paper">
+    <!-- 6 · MANUFACTURING + FAQ -->
+    <section class="section section-alt" id="plant">
       <div class="container">
-        <div class="section-head-split">
-          <div class="section-head-copy">
-            <h2 data-k="calc_title">Estimate thermal duty and preliminary transfer area.</h2>
-            <p data-k="calc_sub">Run a first-order energy balance across six exchanger types, then attach the structured worksheet directly to your engineering inquiry.</p>
-          </div>
-        </div>
+        <header class="section-head">
+          <h2 data-k="plant_title"></h2>
+          <p class="section-sub" data-k="plant_sub"></p>
+        </header>
 
-        <div class="sizing-frame">
-          <div class="sizing-inputs">
-            <div class="sizing-type-bar">
-              <span class="field-caption" id="equip-radio-label" data-k="calc_equip_lbl">Target exchanger architecture</span>
-              <div class="segmented-wrap-scroll">
-                <div class="segmented-control" role="radiogroup" aria-labelledby="equip-radio-label" id="calc-equip-group">
-                  <label class="segmented-option">
-                    <input type="radio" name="calc-equip" value="sphe" checked>
-                    <span class="segmented-label" data-equip-lbl="sphe">MZL-SPHE</span>
-                  </label>
-                  <label class="segmented-option">
-                    <input type="radio" name="calc-equip" value="stc">
-                    <span class="segmented-label" data-equip-lbl="stc">MZL-STC</span>
-                  </label>
-                  <label class="segmented-option">
-                    <input type="radio" name="calc-equip" value="srh">
-                    <span class="segmented-label" data-equip-lbl="srh">MZL-SRH</span>
-                  </label>
-                  <label class="segmented-option">
-                    <input type="radio" name="calc-equip" value="coil">
-                    <span class="segmented-label" data-equip-lbl="coil">MZL-SAC</span>
-                  </label>
-                  <label class="segmented-option">
-                    <input type="radio" name="calc-equip" value="fgap">
-                    <span class="segmented-label" data-equip-lbl="fgap">MZL-ECO</span>
-                  </label>
-                  <label class="segmented-option">
-                    <input type="radio" name="calc-equip" value="acc">
-                    <span class="segmented-label" data-equip-lbl="acc">MZL-ACC</span>
-                  </label>
-                </div>
-              </div>
-            </div>
+        <dl class="fact-row">
+          <div><dt class="tabular" data-k="stat1_v">3,000 m²</dt><dd data-k="stat1_l"></dd></div>
+          <div><dt class="tabular" data-k="stat2_v">650+</dt><dd data-k="stat2_l"></dd></div>
+          <div><dt class="tabular" data-k="stat3_v">12</dt><dd data-k="stat3_l"></dd></div>
+        </dl>
 
-            <div class="form-grid-2">
-              <div class="field-group">
-                <label for="calc-medium" data-k="calc_medium_lbl">Process side medium</label>
-                <select id="calc-medium" class="field-control" name="medium" autocomplete="off">
-                  <option value="water">Water</option>
-                  <option value="slurry">Slurry</option>
-                  <option value="oil">Oil</option>
-                  <option value="air">Gas / Air</option>
-                </select>
-              </div>
-
-              <div class="field-group">
-                <label for="calc-flow" data-k="calc_flow_lbl">Mass flow rate (kg/h)</label>
-                <input id="calc-flow" class="field-control tabular" type="number" name="flow" inputmode="decimal" min="50" max="500000" step="50" value="12000" autocomplete="off">
-              </div>
-
-              <div class="field-group">
-                <label for="calc-tin" data-k="calc_tin_lbl">Process inlet temperature (°C)</label>
-                <input id="calc-tin" class="field-control tabular" type="number" name="tin" inputmode="decimal" min="-40" max="500" step="1" value="82" autocomplete="off">
-              </div>
-
-              <div class="field-group">
-                <label for="calc-tout" data-k="calc_tout_lbl">Process target outlet (°C)</label>
-                <input id="calc-tout" class="field-control tabular" type="number" name="tout" inputmode="decimal" min="-40" max="500" step="1" value="38" autocomplete="off">
-              </div>
-
-              <div class="field-group">
-                <label for="calc-lmtd" data-k="calc_lmtd_lbl">Estimated log-mean ΔT (°C)</label>
-                <input id="calc-lmtd" class="field-control tabular" type="number" name="lmtd" inputmode="decimal" min="2" max="260" step="1" value="18" autocomplete="off">
-              </div>
-
-              <div class="field-group">
-                <label for="calc-alloy" data-k="calc_alloy_lbl">Preferred wetted metallurgy</label>
-                <select id="calc-alloy" class="field-control" name="alloy" autocomplete="off">
-                  <option value="SS316L">316L Stainless Steel</option>
-                  <option value="SS304">304 Stainless Steel</option>
-                  <option value="CuCu">Copper Tube + Fin</option>
-                  <option value="Titanium">TA2 Titanium</option>
-                  <option value="NDSteel">ND Acid-Resistant Steel</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div class="sizing-output" aria-live="polite">
-            <div class="readout-stack">
-              <div class="readout-primary">
-                <span class="readout-label" data-k="out_duty_lbl">Calculated thermal duty</span>
-                <div class="readout-figure tabular" id="out-duty">613.1&nbsp;kW</div>
-              </div>
-
-              <div class="readout-secondary-grid">
-                <div>
-                  <span class="readout-label" data-k="out_area_lbl">Preliminary surface area</span>
-                  <div class="readout-meta-value tabular" id="out-area">29.6&nbsp;m&sup2;</div>
-                </div>
-                <div>
-                  <span class="readout-label" data-k="out_kcal_lbl">Thermal equivalent</span>
-                  <div class="readout-meta-value tabular" id="out-kcal">527,142&nbsp;kcal/h</div>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <p class="readout-note" id="out-recommendation"></p>
-              <button type="button" class="btn-primary-light" id="attach-calc-btn" data-k="btn_attach_rfq">Attach Worksheet to Engineering RFQ</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 7: STARK BLACK COLLISION — WUXI 3,000 m² PLANT CINEMA, 6 PROCESSES & FAQ (#000000) -->
-    <section id="plant" class="plant-section surface-dark">
-      <div class="container">
-        <div class="plant-head">
-          <h2 data-k="plant_title">3,000 m² Wuxi Hudai manufacturing base &amp; six-stage quality control.</h2>
-          <p data-k="plant_sub">All blanking, fin stamping, spiral/shell rolling, tube expanding, welding, and hydrostatic testing are executed in-house at No. 18 Dingxiang East Road, Binhu District, Wuxi.</p>
-        </div>
-
-        <div class="cinema-stage">
-          <video
-            id="plant-video"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            poster="assets/workshop-poster.jpg"
-            width="1280"
-            height="720"
-          >
-            <source src="assets/workshop-monochrome.mp4" type="video/mp4">
+        <figure class="cinema">
+          <video id="plant-video" muted loop playsinline preload="none" poster="assets/v6/workshop-poster.jpg" width="1280" height="720">
+            <source data-src="assets/v6/workshop.mp4" type="video/mp4">
           </video>
-          <div class="cinema-caption-bar">
-            <span class="cinema-caption-text" data-k="video_caption">Wuxi Hudai Heavy Bay · Unscripted Canon 1080p footage of studded spiral winding, manifold welding &amp; crane assembly</span>
-            <button type="button" class="video-control-btn" id="video-toggle" aria-label="Pause workshop video">Pause</button>
-          </div>
-        </div>
+          <figcaption class="cinema-bar">
+            <span data-k="video_caption"></span>
+            <button type="button" class="cinema-btn" id="video-toggle" data-k="video_pause">Pause</button>
+          </figcaption>
+        </figure>
 
-        <div class="plant-ledger-grid" id="plant-ledger-grid">
-          <!-- 6 real shop process cards rendered from MAZELU_DATA -->
-        </div>
+        <div class="proc-grid" id="proc-grid"></div>
 
-        <div class="faq-wrap">
-          <h3 data-k="faq_title">Engineering selection &amp; export procurement FAQ</h3>
-          <div class="faq-list" id="faq-list">
-            <!-- 6 technical FAQs rendered from MAZELU_DATA -->
-          </div>
+        <div class="faq">
+          <h3 data-k="faq_title"></h3>
+          <div class="faq-list" id="faq-list"></div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 8: STARK WHITE COLLISION — DIRECT ENGINEERING RFQ CONSOLE (#FFFFFF) -->
-    <section id="rfq" class="rfq-section surface-light">
-      <div class="container rfq-layout">
-        <div class="rfq-direct-info">
-          <h2 data-k="rfq_title">Send operating parameters or drawings for direct factory costing.</h2>
-          <p data-k="rfq_sub">Work directly with Mr. Liu and our Wuxi Hudai engineering desk. Share duty data or dimensional sketches to receive thermal sizing calculations, GA confirmation drawings, and EXW / FOB / CIF pricing.</p>
+    <!-- 7 · RFQ -->
+    <section class="section" id="rfq">
+      <div class="container">
+        <div class="rfq-panel">
+          <div class="rfq-info">
+            <h2 data-k="rfq_title"></h2>
+            <p class="section-sub" data-k="rfq_sub"></p>
+            <dl class="contact-list">
+              <div><dt data-k="cnt_contact"></dt><dd><a href="mailto:sales@wxjnhr.com" data-k="cnt_contact_val">Mr. Liu · sales@wxjnhr.com</a></dd></div>
+              <div><dt data-k="cnt_tel"></dt><dd><a href="tel:+8618795613962" class="tabular">+86 187 9561 3962</a></dd></div>
+              <div><dt data-k="cnt_plant"></dt><dd data-k="cnt_plant_val"></dd></div>
+              <div><dt data-k="cnt_scope"></dt><dd data-k="cnt_scope_val"></dd></div>
+            </dl>
+          </div>
 
-          <dl class="contact-ledger">
-            <div class="contact-row">
-              <dt data-k="cnt_plant">Manufacturing facility (3,000 m²)</dt>
-              <dd data-k="cnt_plant_val">No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China</dd>
-            </div>
-            <div class="contact-row">
-              <dt data-k="cnt_contact">Engineering desk &amp; contact</dt>
-              <dd><a href="mailto:sales@wxjnhr.com" data-k="cnt_contact_val">Mr. Liu · sales@wxjnhr.com</a></dd>
-            </div>
-            <div class="contact-row">
-              <dt data-k="cnt_tel">Direct phone / WhatsApp / WeChat</dt>
-              <dd><a href="tel:+8618795613962" class="tabular" translate="no">+86 187 9561 3962</a></dd>
-            </div>
-            <div class="contact-row">
-              <dt data-k="cnt_scope">Quality &amp; export documentation</dt>
-              <dd data-k="cnt_scope_val">GA approval drawing, thermal rating sheet, Mill Test Reports (MTR), hydrostatic/pneumatic test record &amp; fumigated packing</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="rfq-form-box">
           <form id="rfq-form" class="rfq-form" novalidate>
-            <div class="form-grid-2">
-              <div class="field-group">
-                <label for="rfq-name" data-k="f_name">Your name &amp; engineering role</label>
-                <input id="rfq-name" class="field-control" type="text" name="name" autocomplete="name" required placeholder="e.g., Minh Tran, Process Engineer…">
+            <div class="field"><label for="rfq-name" data-k="f_name"></label><input id="rfq-name" class="control" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="rfq-company" data-k="f_company"></label><input id="rfq-company" class="control" type="text" autocomplete="organization" required></div>
+            <div class="field"><label for="rfq-email" data-k="f_email"></label><input id="rfq-email" class="control" type="email" autocomplete="email" spellcheck="false" required></div>
+            <div class="field"><label for="rfq-phone" data-k="f_phone"></label><input id="rfq-phone" class="control tabular" type="tel" autocomplete="tel"></div>
+            <div class="field field-full"><label for="rfq-specs" data-k="f_specs"></label><textarea id="rfq-specs" class="control" rows="5" required></textarea></div>
+            <div class="field-full">
+              <div id="rfq-error" class="form-error" role="alert"></div>
+              <div class="rfq-actions">
+                <button type="submit" class="btn btn-primary" data-k="btn_send_rfq"></button>
+                <button type="button" class="btn btn-ghost" id="copy-rfq-btn" data-k="btn_copy_rfq"></button>
               </div>
-
-              <div class="field-group">
-                <label for="rfq-company" data-k="f_company">Company &amp; destination country</label>
-                <input id="rfq-company" class="field-control" type="text" name="company" autocomplete="organization" required placeholder="e.g., Binh Phuoc Starch Co., Vietnam…">
-              </div>
+              <div id="rfq-status" class="form-status" aria-live="polite"></div>
             </div>
-
-            <div class="form-grid-2">
-              <div class="field-group">
-                <label for="rfq-email" data-k="f_email">Work email</label>
-                <input id="rfq-email" class="field-control" type="email" name="email" autocomplete="email" spellcheck="false" required placeholder="engineer@company-domain.com…">
-              </div>
-
-              <div class="field-group">
-                <label for="rfq-phone" data-k="f_phone">WhatsApp / phone (optional)</label>
-                <input id="rfq-phone" class="field-control tabular" type="tel" name="phone" autocomplete="tel" placeholder="+84 / +380 / +39 / +86…">
-              </div>
-            </div>
-
-            <div class="field-group">
-              <label for="rfq-specs" data-k="f_specs">Duty parameters, media composition &amp; dimensional constraints</label>
-              <textarea id="rfq-specs" class="field-control" name="specs" required placeholder="Hot &amp; cold media, mass/volume flow, inlet &amp; target outlet temperatures, operating pressure, solids/corrosives, and flange standard…"></textarea>
-            </div>
-
-            <div id="rfq-error" class="field-error" role="alert" aria-live="polite"></div>
-
-            <div class="rfq-actions">
-              <button type="submit" class="btn-primary-dark" id="rfq-submit-btn" data-k="btn_send_rfq">Compose Engineering RFQ Email</button>
-              <button type="button" class="copy-spec-link" id="copy-rfq-btn" data-k="btn_copy_rfq">Copy Formatted RFQ Summary</button>
-            </div>
-            <div id="rfq-status" class="rfq-status" aria-live="polite"></div>
           </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- SLIDE-OVER TECHNICAL SPECIFICATION DRAWER -->
-  <div class="spec-drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
-  <aside class="spec-drawer" id="spec-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
-    <div class="drawer-topbar">
-      <span class="drawer-code tabular" id="drawer-code">MZL-SPHE</span>
-      <button type="button" class="drawer-close-btn" id="drawer-close-btn" data-k="drawer_close">Close</button>
-    </div>
-    <div class="drawer-body">
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <div>
-        <h2 id="drawer-title">Non-clogging spiral plate heat exchanger</h2>
-        <p class="muted-light" id="drawer-summary" style="margin-top:0.6rem;"></p>
+        <p class="footer-brand">MAZELU</p>
+        <p data-k="footer_company"></p>
+        <p class="footer-muted" data-k="cnt_plant_val"></p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#products" data-k="nav_products"></a>
+        <a href="#applications" data-k="nav_apps"></a>
+        <a href="#sizing" data-k="nav_sizing"></a>
+        <a href="#plant" data-k="nav_plant"></a>
+        <a href="#rfq" data-k="nav_cta"></a>
+      </nav>
+    </div>
+    <div class="container footer-legal"><p data-k="footer_icp"></p></div>
+  </footer>
+
+  <!-- Specification drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="spec-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-top">
+      <span class="drawer-code tabular" id="drawer-code"></span>
+      <button type="button" class="drawer-close" id="drawer-close-btn" data-k="drawer_close">Close</button>
+    </div>
+    <div class="drawer-scroll">
+      <h2 id="drawer-title"></h2>
+      <p class="drawer-summary" id="drawer-summary"></p>
+
+      <div class="drawer-media">
+        <img id="drawer-img" src="" alt="" width="1200" height="900">
+        <div class="seg" role="radiogroup" aria-label="Photo">
+          <button type="button" class="seg-btn is-active" data-photo="studio" role="radio" aria-checked="true" data-k="view_studio"></button>
+          <button type="button" class="seg-btn" data-photo="shop" role="radio" aria-checked="false" data-k="view_shop"></button>
+        </div>
+        <p class="drawer-cap" id="drawer-cap"></p>
       </div>
 
-      <div class="drawer-compare-grid">
-        <div class="drawer-compare-item">
-          <img id="drawer-img-studio" src="assets/mono-studio-spiral.jpg" alt="Studio cutout reconstruction" width="954" height="640">
-          <div class="drawer-compare-cap" data-k="drawer_studio_cap">Studio Cutout Reconstruction</div>
-        </div>
-        <div class="drawer-compare-item">
-          <img id="drawer-img-shop" src="assets/mono-prod-spiral.jpg" alt="Unretouched Wuxi workshop photo" width="954" height="640">
-          <div class="drawer-compare-cap" data-k="drawer_shop_cap">Unretouched Wuxi Workshop Verification</div>
-        </div>
-      </div>
+      <h3 class="drawer-h" data-k="drawer_specs"></h3>
+      <dl class="spec-list" id="drawer-specs"></dl>
 
-      <div class="drawer-spec-list">
-        <div class="drawer-spec-block">
-          <h3 data-k="drawer_subtypes">Structural Configurations</h3>
-          <p id="drawer-subtypes"></p>
-        </div>
-        <div class="drawer-spec-block">
-          <h3 data-k="drawer_materials">Tube &amp; Fin / Plate Metallurgy</h3>
-          <p id="drawer-materials"></p>
-        </div>
-        <div class="drawer-spec-block">
-          <h3 data-k="drawer_duties">Typical Media &amp; Operating Duties</h3>
-          <p id="drawer-duties"></p>
-        </div>
-        <div class="drawer-spec-block">
-          <h3 data-k="drawer_qa">Testing &amp; Delivery Documentation</h3>
-          <p id="drawer-qa"></p>
-        </div>
+      <div class="drawer-blocks">
+        <div><h3 class="drawer-h" data-k="drawer_subtypes"></h3><p id="drawer-subtypes"></p></div>
+        <div><h3 class="drawer-h" data-k="drawer_materials"></h3><p id="drawer-materials"></p></div>
+        <div><h3 class="drawer-h" data-k="drawer_duties"></h3><p id="drawer-duties"></p></div>
+        <div><h3 class="drawer-h" data-k="drawer_qa"></h3><p id="drawer-qa"></p></div>
       </div>
-
-      <div class="drawer-actions">
-        <button type="button" class="btn-primary-dark" id="drawer-quote-btn" data-k="drawer_quote_btn">Request Factory Quote for This Series</button>
-        <button type="button" class="copy-spec-link" id="drawer-calc-btn" data-k="drawer_load_calc">Load into Thermal Sizing</button>
-      </div>
+    </div>
+    <div class="drawer-actions">
+      <button type="button" class="btn btn-primary" id="drawer-quote-btn" data-k="drawer_quote_btn"></button>
+      <button type="button" class="btn btn-ghost" id="drawer-calc-btn" data-k="drawer_load_calc"></button>
     </div>
   </aside>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-meta">
-          <p><strong data-k="footer_company">Wuxi Mazelu Heat Exchange Technology Co., Ltd.</strong></p>
-          <p data-k="cnt_plant_val">No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China</p>
-        </div>
-        <div class="footer-links">
-          <a href="#anatomy" data-k="nav_anatomy">Thermal Anatomy</a>
-          <a href="#equipment" data-k="nav_catalog">12-Series Catalog</a>
-          <a href="#applications" data-k="nav_apps">Industry Solutions</a>
-          <a href="#engineering" data-k="nav_craft">Fin &amp; Metallurgy</a>
-          <a href="#sizing" data-k="nav_sizing">Thermal Sizing</a>
-          <a href="#plant" data-k="nav_plant">Wuxi Plant &amp; FAQ</a>
-        </div>
-      </div>
-
-      <div class="footer-monument">
-        <div class="monument-word" translate="no" aria-hidden="true">MAZELU</div>
-        <p class="footer-legal" data-k="footer_icp">&copy; 2026 Wuxi Mazelu Heat Exchange Technology Co., Ltd. · Wuxi, Jiangsu, China</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="i18n-data.js"></script>
+  <script src="i18n-v6.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
