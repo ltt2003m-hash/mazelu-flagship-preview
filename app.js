@@ -119,6 +119,7 @@
     var p = (d().products || []).find(function (x) { return x.id === state.drawerId; });
     if (!p) return;
     $("drawer-code").textContent = p.code;
+    var pl = $("drawer-page-link"); if (pl) pl.setAttribute("href", "p/" + state.lang + "/" + p.id + ".html");
     $("drawer-title").textContent = p.name;
     $("drawer-summary").textContent = p.summary;
     $("drawer-subtypes").textContent = p.subtypes || "";
@@ -447,6 +448,7 @@
       history.replaceState(null, "", url.pathname + url.search + url.hash);
       localStorage.setItem("mazelu-lang", state.lang);
     } catch (_) {}
+    var cl = $("catalog-link"); if (cl) cl.setAttribute("href", "p/" + state.lang + "/index.html");
     observeReveals();
   }
   $("lang-switcher").addEventListener("change", function (e) { applyLang(e.target.value); });
@@ -463,4 +465,11 @@
   var dp = params.get("drawer");
   if (dp) openDrawer(dp);
   if (params.get("photo") === "shop" && dp) setPhoto("shop");
+  var rq = params.get("rfq");
+  var rp = rq && (d().products || []).find(function (x) { return x.id === rq; });
+  if (rp) {
+    var ta = $("rfq-specs");
+    if (ta && ta.value.indexOf(rp.code) < 0) ta.value = rp.code + " " + rp.name + "\n" + ta.value;
+    setTimeout(function () { scrollToId("rfq"); }, 60);
+  }
 })();

@@ -24,7 +24,7 @@
       apps_note: "现场图已清理杂物并统一调色，设备本体未做改动。",
       ledger_toggle: "查看脱敏项目业绩记录", bond_toggle: "翅片结合工艺对照",
       plant_title: "无锡胡埭 3,000 m² 自有制造基地。",
-      cutaway_cap: "结构示意渲染图，非实物照片", view_studio: "影棚精修图", view_shop: "车间实拍原图",
+      btn_catalog: "产品目录与规格书", btn_fullpage: "完整规格页 / PDF", btn_wa: "WhatsApp 咨询", cutaway_cap: "结构示意渲染图，非实物照片", view_studio: "影棚精修图", view_shop: "车间实拍原图",
       drawer_studio_cap: "影棚精修图（背景净化、统一布光，结构不变）",
       drawer_shop_cap: "无锡车间实拍原图（未修饰）",
       drawer_specs: "核心参数",
@@ -50,7 +50,7 @@
       apps_note: "Site photos have been cleared of clutter and colour-matched; the equipment itself is unaltered.",
       ledger_toggle: "View anonymised project record", bond_toggle: "Fin-bonding methods compared",
       plant_title: "Our own 3,000 m² manufacturing base in Hudai, Wuxi.",
-      cutaway_cap: "Structural illustration, not a photograph", view_studio: "Studio image", view_shop: "Original workshop photo",
+      btn_catalog: "Catalogue & datasheets", btn_fullpage: "Full spec page / PDF", btn_wa: "Ask on WhatsApp", cutaway_cap: "Structural illustration, not a photograph", view_studio: "Studio image", view_shop: "Original workshop photo",
       drawer_studio_cap: "Studio image (background cleaned, unified lighting, geometry unchanged)",
       drawer_shop_cap: "Original Wuxi workshop photo (unretouched)",
       drawer_specs: "Key parameters",
@@ -76,7 +76,7 @@
       apps_note: "Ảnh hiện trường đã được dọn vật dụng thừa và hiệu chỉnh màu đồng nhất; bản thân thiết bị không thay đổi.",
       ledger_toggle: "Xem hồ sơ dự án (đã ẩn danh)", bond_toggle: "So sánh công nghệ ghép cánh",
       plant_title: "Cơ sở sản xuất riêng 3.000 m² tại Hồ Đại, Vô Tích.",
-      cutaway_cap: "Hình minh họa kết cấu, không phải ảnh chụp thực tế", view_studio: "Ảnh studio", view_shop: "Ảnh gốc tại xưởng",
+      btn_catalog: "Danh mục & bảng thông số", btn_fullpage: "Trang thông số / PDF", btn_wa: "Hỏi qua WhatsApp", cutaway_cap: "Hình minh họa kết cấu, không phải ảnh chụp thực tế", view_studio: "Ảnh studio", view_shop: "Ảnh gốc tại xưởng",
       drawer_studio_cap: "Ảnh studio (làm sạch nền, đồng bộ ánh sáng, giữ nguyên kết cấu)",
       drawer_shop_cap: "Ảnh gốc chụp tại xưởng Vô Tích (chưa chỉnh sửa)",
       drawer_specs: "Thông số chính",
@@ -102,7 +102,7 @@
       apps_note: "З фото об'єктів прибрано сторонні предмети та вирівняно колір; саме обладнання не змінювалося.",
       ledger_toggle: "Знеособлений реєстр проєктів", bond_toggle: "Порівняння способів кріплення оребрення",
       plant_title: "Власна виробнича база 3 000 m² у Худаї, Усі.",
-      cutaway_cap: "Схематична візуалізація конструкції, не фотографія", view_studio: "Студійне фото", view_shop: "Оригінальне фото з цеху",
+      btn_catalog: "Каталог і специфікації", btn_fullpage: "Повна специфікація / PDF", btn_wa: "Написати у WhatsApp", cutaway_cap: "Схематична візуалізація конструкції, не фотографія", view_studio: "Студійне фото", view_shop: "Оригінальне фото з цеху",
       drawer_studio_cap: "Студійне фото (очищений фон, єдине освітлення, конструкція без змін)",
       drawer_shop_cap: "Оригінальне фото з цеху в Усі (без ретуші)",
       drawer_specs: "Основні параметри",
@@ -113,20 +113,20 @@
   };
 
   /* Shared V6 imagery (same files for every language). */
-  var STUDIO = function (id) { return "assets/v6/studio-" + id + ".jpg"; };
-  var APP_IMG = ["assets/v6/app-pv.jpg", "assets/v6/app-h2.jpg", "assets/v6/app-power.jpg", "assets/v6/app-dryer.jpg"];
+  var STUDIO = function (id) { return "assets/v6/studio-" + id + ".webp"; };
+  var APP_IMG = ["assets/v6/app-pv.webp", "assets/v6/app-h2.webp", "assets/v6/app-power.webp", "assets/v6/app-dryer.webp"];
   var PROC_IMG = {
-    0: "assets/v6/proc-laser.jpg",
-    1: "assets/v6/proc-finpress.jpg",
-    2: "assets/v6/proc-roll.jpg",
-    4: "assets/v6/proc-weld.jpg"
+    0: "assets/v6/proc-laser.webp",
+    1: "assets/v6/proc-finpress.webp",
+    2: "assets/v6/proc-roll.webp",
+    4: "assets/v6/proc-weld.webp"
   };
 
   Object.keys(V6).forEach(function (lang) {
     var d = D[lang];
     if (!d) return;
     Object.keys(V6[lang]).forEach(function (k) { d[k] = V6[lang][k]; });
-    (d.products || []).forEach(function (p) { p.studio = STUDIO(p.id); p.shop = "assets/v6/shop-" + p.id + ".jpg"; });
+    (d.products || []).forEach(function (p) { p.studio = STUDIO(p.id); p.shop = "assets/v6/shop-" + p.id + ".webp"; });
     (d.apps_cards || []).forEach(function (c, i) { if (APP_IMG[i]) c.img = APP_IMG[i]; });
     (d.procs || []).forEach(function (pr, i) { if (PROC_IMG[i]) pr.img = PROC_IMG[i]; });
   });
