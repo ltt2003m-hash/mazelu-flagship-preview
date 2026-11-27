@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://ltt2003m-hash.github.io/mazelu-flagship-preview/sitemap.xml

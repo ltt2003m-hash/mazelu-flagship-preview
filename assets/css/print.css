@@ -1,0 +1,172 @@
+/* ==========================================================================
+   MAZELU V8 — A4 Print Stylesheet (Product Datasheets & Thermal Sizing Sheet)
+   Authoritative source: website/DESIGN.md § 8
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 15mm;
+  }
+
+  *, *::before, *::after {
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #16191D !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  /* Hide interactive chrome, navigation, video & action buttons */
+  .skip-link,
+  [data-site-header],
+  [data-mobile-drawer],
+  .drawer-backdrop,
+  .modal-backdrop,
+  [data-compare-tray],
+  [data-compare-modal],
+  [data-spec-drawer],
+  [data-site-footer],
+  .breadcrumb,
+  .photo-controls,
+  [data-photo-switcher],
+  .product-hero__actions,
+  .sizing-actions,
+  .mode-switch,
+  .guardrail-card__btn,
+  .cinema,
+  .no-print {
+    display: none !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .section,
+  .page-head {
+    padding: 0 0 10pt !important;
+    border: 0 !important;
+  }
+
+  /* Unified Print Masthead */
+  .print-header {
+    display: block !important;
+    margin-bottom: 14pt;
+    color: #16191D !important;
+  }
+
+  .print-header__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12pt;
+    margin-bottom: 6pt;
+  }
+
+  .print-header__brand {
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+
+  .print-header__title {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #16191D !important;
+  }
+
+  .print-header__contact {
+    text-align: right;
+    font-size: 8.5pt;
+    color: #464D53 !important;
+    line-height: 1.4;
+  }
+
+  .fin-rule-print {
+    display: block !important;
+    width: 100%;
+    height: 8pt;
+  }
+
+  .fin-rule {
+    display: none !important;
+  }
+
+  /* Product Datasheet Layout on A4 */
+  .product-hero {
+    display: grid !important;
+    grid-template-columns: 44% 1fr !important;
+    gap: 14pt !important;
+    align-items: start;
+    break-inside: avoid;
+  }
+
+  .photo-stage {
+    border: 0.75pt solid rgba(22, 25, 29, 0.2) !important;
+    border-radius: 6pt !important;
+  }
+
+  .spec-table-wrap,
+  .detail-card,
+  .sizing-inputs,
+  .sizing-readout,
+  .guardrail-card {
+    border: 0.75pt solid rgba(22, 25, 29, 0.2) !important;
+    border-radius: 6pt !important;
+    padding: 10pt !important;
+    break-inside: avoid;
+  }
+
+  .sizing-readout,
+  .sizing-readout *,
+  .readout-primary,
+  .readout-val,
+  .readout-label {
+    color: #16191D !important;
+  }
+
+  .sizing-workbench {
+    display: block !important;
+  }
+
+  .sizing-readout {
+    position: static !important;
+    margin-top: 12pt;
+  }
+
+  .detail-blocks {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10pt !important;
+    margin-top: 10pt;
+  }
+
+  .spec-dl__row,
+  tr {
+    break-inside: avoid;
+  }
+
+  /* Print Footer with date, canonical URL & objective disclaimer */
+  .print-footer {
+    display: block !important;
+    margin-top: 14pt;
+    padding-top: 8pt;
+    border-top: 0.75pt solid rgba(22, 25, 29, 0.25);
+    font-size: 8.5pt;
+    color: #464D53 !important;
+  }
+
+  .print-footer__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10pt;
+    margin-bottom: 4pt;
+    font-family: var(--font-mono);
+  }
+}

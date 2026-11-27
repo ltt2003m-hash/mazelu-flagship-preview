@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi" data-page="sizing" data-root="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F6F7F6">
+  <title>Bảng tính nhiệt v2 (LMTD &amp; Rf) | MAZELU</title>
+  <meta name="description" content="Ước tính công suất và diện tích theo LMTD 4 nhiệt độ, Ft, cáu cặn Rf và giới hạn vật liệu.">
+  <link rel="canonical" href="https://ltt2003m-hash.github.io/mazelu-flagship-preview/vi/sizing/index.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ltt2003m-hash.github.io/mazelu-flagship-preview/zh/sizing/index.html">
+  <link rel="alternate" hreflang="en" href="https://ltt2003m-hash.github.io/mazelu-flagship-preview/en/sizing/index.html">
+  <link rel="alternate" hreflang="vi" href="https://ltt2003m-hash.github.io/mazelu-flagship-preview/vi/sizing/index.html">
+  <link rel="alternate" hreflang="uk" href="https://ltt2003m-hash.github.io/mazelu-flagship-preview/uk/sizing/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://ltt2003m-hash.github.io/mazelu-flagship-preview/en/sizing/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MAZELU">
+  <meta property="og:title" content="Bảng tính nhiệt v2 (LMTD &amp; Rf) | MAZELU">
+  <meta property="og:description" content="Ước tính công suất và diện tích theo LMTD 4 nhiệt độ, Ft, cáu cặn Rf và giới hạn vật liệu.">
+  <meta property="og:url" content="https://ltt2003m-hash.github.io/mazelu-flagship-preview/vi/sizing/index.html">
+  <meta property="og:image" content="https://ltt2003m-hash.github.io/mazelu-flagship-preview/assets/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bảng tính nhiệt v2 (LMTD &amp; Rf) | MAZELU">
+  <meta name="twitter:description" content="Ước tính công suất và diện tích theo LMTD 4 nhiệt độ, Ft, cáu cặn Rf và giới hạn vật liệu.">
+  <meta name="twitter:image" content="https://ltt2003m-hash.github.io/mazelu-flagship-preview/assets/og-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bảng tính chọn nhiệt sơ bộ","description":"Ước tính công suất và diện tích theo LMTD 4 nhiệt độ, Ft, cáu cặn Rf và giới hạn vật liệu.","url":"https://ltt2003m-hash.github.io/mazelu-flagship-preview/vi/sizing/index.html","applicationCategory":"EngineeringApplication","operatingSystem":"Web","inLanguage":"vi"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://ltt2003m-hash.github.io/mazelu-flagship-preview/vi/index.html"},{"@type":"ListItem","position":2,"name":"Bảng tính chọn nhiệt sơ bộ","item":"https://ltt2003m-hash.github.io/mazelu-flagship-preview/vi/sizing/index.html"}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/print.css" media="print">
+</head>
+<body>
+  <a href="#main" class="skip-link">Tới nội dung chính</a>
+  <header class="site-header" data-site-header>
+    <div class="container header-inner">
+      <a href="../../vi/index.html" class="brand" aria-label="Trang chủ MAZELU Vô Tích">
+        <svg class="brand-mark" viewBox="0 0 200 178" width="28" height="25" fill="none" aria-hidden="true" focusable="false"><polygon points="0,0 42,0 92,56 68,82 36,46 36,178 0,178" fill="#16191D"/><polygon points="100,178 156,118 156,74 78,154" fill="#16191D"/><polygon points="200,0 158,0 74,90 48,62 48,108 74,136 164,40 164,178 200,178" fill="#1B5E55"/></svg>
+        <span class="brand-wordmark" translate="no">MAZELU</span>
+      </a>
+      <nav class="main-nav" data-main-nav aria-label="Điều hướng chính">
+        <a href="../../vi/products/index.html">Sản phẩm</a><a href="../../vi/applications/index.html">Ứng dụng</a><a href="../../vi/sizing/index.html" aria-current="page">Tính nhiệt</a><a href="../../vi/manufacturing/index.html">Nhà máy</a><a href="../../vi/documents/index.html">Tài liệu</a>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-switcher">
+          <label for="lang-switcher" class="sr-only">Chuyển ngôn ngữ</label>
+          <select id="lang-switcher" class="lang-switcher__select" data-lang-switcher aria-label="Chuyển ngôn ngữ">
+            <option value="zh" data-lang="zh" data-href="../../zh/sizing/index.html">ZH</option><option value="en" data-lang="en" data-href="../../en/sizing/index.html">EN</option><option value="vi" data-lang="vi" data-href="../../vi/sizing/index.html" selected>VI</option><option value="uk" data-lang="uk" data-href="../../uk/sizing/index.html">UK</option>
+          </select>
+        </div>
+        <a href="../../vi/documents/index.html#rfq" class="btn btn--primary btn--sm header-cta">Gửi yêu cầu báo giá</a>
+        <button type="button" class="mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-controls="mobile-drawer" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M4 7H20M4 12H20M4 17H20"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" data-mobile-backdrop hidden></div>
+  <aside id="mobile-drawer" class="mobile-drawer" data-mobile-drawer role="dialog" aria-modal="true" aria-label="Điều hướng chính" hidden>
+    <div class="mobile-drawer__head">
+      <a href="../../vi/index.html" class="brand" aria-label="Trang chủ MAZELU Vô Tích">
+        <svg class="brand-mark" viewBox="0 0 200 178" width="28" height="25" fill="none" aria-hidden="true" focusable="false"><polygon points="0,0 42,0 92,56 68,82 36,46 36,178 0,178" fill="#16191D"/><polygon points="100,178 156,118 156,74 78,154" fill="#16191D"/><polygon points="200,0 158,0 74,90 48,62 48,108 74,136 164,40 164,178 200,178" fill="#1B5E55"/></svg>
+        <span class="brand-wordmark" translate="no">MAZELU</span>
+      </a>
+      <button type="button" class="btn btn--ghost btn--icon" data-mobile-close aria-label="Đóng menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M6 6L18 18M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="mobile-drawer__body">
+      <nav class="mobile-drawer__nav" aria-label="Điều hướng chính">
+        <a href="../../vi/products/index.html">Sản phẩm</a><a href="../../vi/applications/index.html">Ứng dụng</a><a href="../../vi/sizing/index.html" aria-current="page">Tính nhiệt</a><a href="../../vi/manufacturing/index.html">Nhà máy</a><a href="../../vi/documents/index.html">Tài liệu</a>
+      </nav>
+      <div class="mobile-drawer__langs" aria-label="Chuyển ngôn ngữ">
+        <a class="mobile-drawer__lang-link" href="../../zh/sizing/index.html" hreflang="zh-CN" data-lang="zh" aria-label="中文">ZH</a><a class="mobile-drawer__lang-link" href="../../en/sizing/index.html" hreflang="en" data-lang="en" aria-label="English">EN</a><a class="mobile-drawer__lang-link" href="../../vi/sizing/index.html" hreflang="vi" data-lang="vi" aria-label="Tiếng Việt" aria-current="true">VI</a><a class="mobile-drawer__lang-link" href="../../uk/sizing/index.html" hreflang="uk" data-lang="uk" aria-label="Українська">UK</a>
+      </div>
+    </div>
+    <div class="mobile-drawer__foot">
+      <a href="../../vi/documents/index.html#rfq" class="btn btn--primary">Gửi yêu cầu báo giá</a>
+    </div>
+  </aside>
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+          <div class="print-header">
+    <div class="print-header__row">
+      <div class="print-header__brand">
+        <svg class="brand-mark brand-mark--print" viewBox="0 0 200 178" width="24" height="21" fill="none" aria-hidden="true" focusable="false"><polygon points="0,0 42,0 92,56 68,82 36,46 36,178 0,178" fill="#16191D"/><polygon points="100,178 156,118 156,74 78,154" fill="#16191D"/><polygon points="200,0 158,0 74,90 48,62 48,108 74,136 164,40 164,178 200,178" fill="#16191D"/></svg>
+        <div>
+          <div class="print-header__title"><span translate="no">MAZELU</span> Phiếu tính chọn nhiệt sơ bộ</div>
+          <div class="mono" style="font-size:9pt">Mã tài liệu: <span data-print-code>SIZING-V2</span></div>
+        </div>
+      </div>
+      <div class="print-header__contact">
+        <div>Công ty TNHH Công nghệ Trao đổi nhiệt Mazelu Vô Tích</div>
+        <div>sales@wxjnhr.com / +86 187 9561 3962</div>
+      </div>
+    </div>
+    <svg class="fin-rule-print" viewBox="0 0 600 10" width="600" height="10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line x1="0" y1="9.5" x2="600" y2="9.5" stroke="#16191D" stroke-width="0.75" stroke-opacity="0.3"/><rect x="0" y="1" width="2" height="9" fill="#16191D"/><path d="M12 5V9M24 5V9M36 5V9M48 5V9M60 3V9M72 5V9M84 5V9M96 5V9M108 5V9M120 3V9M132 5V9M144 5V9M156 5V9M168 5V9M180 3V9" stroke="#16191D" stroke-width="0.75" stroke-opacity="0.35"/></svg>
+  </div>
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+          <a href="../../vi/index.html">Trang chủ</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Bảng tính chọn nhiệt sơ bộ</span>
+        </nav>
+        <h1>Bảng tính chọn nhiệt sơ bộ</h1>
+        <p class="page-head__lead">Ước tính công suất và diện tích theo 4 nhiệt độ hoặc LMTD kèm Rf và cảnh báo vật liệu.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="sizing-workbench">
+          <div class="sizing-inputs">
+            <div class="mode-switch" role="group" aria-label="Chế độ">
+              <button type="button" class="mode-switch__btn" data-sizing-mode="4t" aria-pressed="true">4 nhiệt độ (LMTD + Ft)</button>
+              <button type="button" class="mode-switch__btn" data-sizing-mode="lmtd" aria-pressed="false">Nhập LMTD trực tiếp</button>
+            </div>
+
+            <form data-sizing-form novalidate>
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="sz-equip">Cấu hình thiết bị</label>
+                  <select id="sz-equip" name="equip" class="control"><option value="sphe" selected>MZL-SPHE tấm xoắn</option><option value="stc">MZL-STC ống chùm</option><option value="srh">MZL-SRH gia nhiệt hơi / dầu</option><option value="coil">MZL-SAC / PVE dàn lạnh bề mặt</option><option value="fgap">MZL-ECO / WHR / FGC khí thải</option><option value="acc">MZL-ACC làm mát khô</option></select>
+                </div>
+
+                <div class="field">
+                  <label for="sz-med">Lưu chất nóng</label>
+                  <select id="sz-med" name="med" class="control"><option value="water" selected>Nước sạch (Cp 4,18 kJ/(kg·K))</option><option value="glycol">Glycol chống đông (Cp 3,72 kJ/(kg·K))</option><option value="slurry">Dịch bột / nước thải (Cp 3,65 kJ/(kg·K))</option><option value="oil">Dầu nhiệt / dầu (Cp 2,05 kJ/(kg·K))</option><option value="air">Khói / gió nóng / khí trơ (Cp 1,05 kJ/(kg·K))</option></select>
+                </div>
+
+                <div class="field">
+                  <label for="sz-mat">Vật liệu</label>
+                  <select id="sz-mat" name="mat" class="control"><option value="SS316L" selected>Inox 316L (kháng clo &amp; ăn mòn)</option><option value="SS304">Inox 304 (sạch &amp; thông dụng)</option><option value="CarbonSteel">Thép carbon (kinh tế)</option><option value="CuCu">Đồng TP2 + cánh đồng / nhôm</option><option value="Titanium">Titan TA2 (ăn mòn mạnh)</option><option value="NDSteel">Thép ND 09CrCuSb kháng điểm sương</option></select>
+                </div>
+
+                <div class="field">
+                  <label for="sz-flow">Lưu lượng</label>
+                  <input id="sz-flow" name="flow" type="number" inputmode="decimal" class="control tabular" min="0.1" max="500000" step="50" value="12000">
+                </div>
+
+                <div class="field">
+                  <label for="sz-flowUnit">Đơn vị</label>
+                  <select id="sz-flowUnit" name="flowUnit" class="control">
+                    <option value="kg" selected>Khối lượng (kg/h)</option>
+                    <option value="m3">Thể tích (m³/h)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="sz-thi">Nóng vào Th,in (°C)</label>
+                  <input id="sz-thi" name="thi" type="number" inputmode="decimal" class="control tabular" min="-40" max="500" step="1" value="82">
+                </div>
+
+                <div class="field">
+                  <label for="sz-tho">Nóng ra Th,out (°C)</label>
+                  <input id="sz-tho" name="tho" type="number" inputmode="decimal" class="control tabular" min="-40" max="500" step="1" value="38">
+                </div>
+
+                <div class="field" data-mode-only="4t">
+                  <label for="sz-tci">Lạnh vào Tc,in (°C)</label>
+                  <input id="sz-tci" name="tci" type="number" inputmode="decimal" class="control tabular" min="-40" max="500" step="1" value="20">
+                </div>
+
+                <div class="field" data-mode-only="4t">
+                  <label for="sz-tco">Lạnh ra Tc,out (°C)</label>
+                  <input id="sz-tco" name="tco" type="number" inputmode="decimal" class="control tabular" min="-40" max="500" step="1" value="58">
+                </div>
+
+                <div class="field field--full" data-mode-only="lmtd" hidden>
+                  <label for="sz-lmtd">LMTD trực tiếp (°C)</label>
+                  <input id="sz-lmtd" name="lmtd" type="number" inputmode="decimal" class="control tabular" min="2" max="260" step="0.5" value="18">
+                </div>
+
+                <div class="field">
+                  <label for="sz-ft">Sơ đồ dòng &amp; Ft</label>
+                  <select id="sz-ft" name="ft" class="control"><option value="counter" selected>Ngược chiều (Ft = 1,00)</option><option value="cross">Cắt nhau ống cánh (Ft = 0,88)</option><option value="shell_1_2">Ống chùm 1-2 (Ft = 0,85)</option></select>
+                </div>
+
+                <div class="field">
+                  <label for="sz-rf">Nhiệt trở Rf</label>
+                  <select id="sz-rf" name="rf" class="control"><option value="0.0001" data-preset-key="clean">Nước / khí sạch (0,0001 m²·K/W (thấp))</option><option value="0.0003" data-preset-key="circulating" selected>Nước tuần hoàn / khí (0,0003 m²·K/W (trung bình))</option><option value="0.0006" data-preset-key="oil_flue">Dầu nhiệt / khói bụi (0,0006 m²·K/W (bụi/dầu))</option><option value="0.001" data-preset-key="slurry">Dịch bùn / nước thải (0,0010 m²·K/W (cặn nặng))</option><option value="custom" data-preset-key="custom">Tự nhập Rf (0–0,005 m²·K/W)</option></select>
+                </div>
+
+                <div class="field field--full" data-rf-custom-wrap hidden>
+                  <label for="sz-rfCustom">Rf tự nhập (m²·K/W)</label>
+                  <input id="sz-rfCustom" name="rfCustom" type="number" inputmode="decimal" class="control tabular" min="0" max="0.005" step="0.0001" value="0.0003">
+                </div>
+
+                <div class="field field--full">
+                  <label for="sz-tag">Tên dự án / mã (in A4)</label>
+                  <input id="sz-tag" name="tag" type="text" class="control" placeholder="Ví dụ: Thu hồi nhiệt tinh bột E-102…">
+                </div>
+              </div>
+            </form>
+
+            <div class="guardrails-box" data-sizing-guardrails aria-live="polite" hidden></div>
+          </div>
+
+          <aside class="sizing-readout is-dark" data-sizing-readout aria-live="polite">
+            <div class="fin-rule" style="margin-bottom:16px"></div>
+            <h2 class="sizing-readout__title">Kết quả ước tính sơ bộ</h2>
+            <div class="sizing-error" data-sizing-error role="alert" hidden></div>
+
+            <div class="readout-hero-metric">
+              <span class="readout-label">Công suất Q (kW)</span>
+              <div class="readout-primary tabular" data-sizing-q-kw>613.1 kW</div>
+              <div class="readout-sub-units tabular">
+                <span data-sizing-kcal>527,142 kcal/h</span>
+                <span data-sizing-btu>2,091,874 BTU/h</span>
+              </div>
+            </div>
+
+            <div class="readout-grid">
+              <div>
+                <span class="readout-label">LMTD (°C)</span>
+                <div class="readout-val tabular" data-sizing-lmtd>20.9 °C</div>
+              </div>
+              <div>
+                <span class="readout-label">ΔT hiệu dụng (°C)</span>
+                <div class="readout-val tabular" data-sizing-effdt>20.9 °C</div>
+              </div>
+              <div>
+                <span class="readout-label">U_clean (W/(m²·K))</span>
+                <div class="readout-val tabular" data-sizing-u-clean>1,150 W/(m²·K)</div>
+              </div>
+              <div>
+                <span class="readout-label">U_fouled (W/(m²·K))</span>
+                <div class="readout-val tabular" data-sizing-u-fouled>855 W/(m²·K)</div>
+              </div>
+              <div>
+                <span class="readout-label">A_clean (m²)</span>
+                <div class="readout-val tabular" data-sizing-area-clean>25.5 m²</div>
+              </div>
+              <div>
+                <span class="readout-label">A_design (m²)</span>
+                <div class="readout-val readout-val--accent tabular" data-sizing-area-design>34.3 m²</div>
+              </div>
+            </div>
+
+            <div style="padding-top:16px">
+              <span class="readout-label">Dòng sản phẩm tương ứng</span>
+              <div class="recommended-chips" data-sizing-recommended></div>
+            </div>
+
+            <div class="sizing-actions">
+              <a href="../../vi/documents/index.html?rfq=sizing#rfq" class="btn btn--on-dark" data-sizing-to-rfq>Chuyển sang RFQ</a>
+              <button type="button" class="btn btn--ghost-dark" data-sizing-print><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M7 8V4H17V8M5 15H4V8H20V15H19M7 13H17V20H7V13Z"/></svg><span>In / lưu PDF A4</span></button>
+              <button type="button" class="btn btn--ghost-dark" data-sizing-copy><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M9 9H19V19H9V9ZM5 15V5H15"/></svg><span>Chép tóm tắt</span></button>
+              <button type="button" class="btn btn--ghost-dark btn--sm" data-sizing-reset>Mặc định</button>
+            </div>
+            <div style="margin-top:10px;font-size:13.5px;color:var(--accent-on-dark)" data-sizing-status aria-live="polite"></div>
+
+            <p class="sizing-formula-note">Mô hình Q = m × Cp × ΔT / 3600, 1/U_fouled = 1/U_clean + Rf, A = Q / (U × Ft × LMTD). Số hàng ống và ΔP do kỹ sư Vô Tích kiểm tra.</p>
+          </aside>
+        </div>
+
+        <p class="fine-note">Ước tính sơ bộ phục vụ trao đổi phương án; kích thước, chiều dày và áp suất theo bảng tính nhiệt chính thức.</p>
+          <div class="print-footer">
+    <div class="print-footer__meta">
+      <span>Ngày tạo: <span data-print-date>2026-11-26</span></span>
+      <span>Nguồn: <span data-print-url>https://ltt2003m-hash.github.io/mazelu-flagship-preview/vi/sizing/index.html</span></span>
+    </div>
+    <p>Ước tính sơ bộ phục vụ trao đổi phương án; kích thước, chiều dày và áp suất theo bảng tính nhiệt chính thức.</p>
+  </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer is-dark" data-site-footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../../vi/index.html" class="footer-brand" aria-label="Trang chủ MAZELU Vô Tích">
+            <svg class="brand-mark brand-mark--dark" viewBox="0 0 200 178" width="26" height="23" fill="none" aria-hidden="true" focusable="false"><polygon points="0,0 42,0 92,56 68,82 36,46 36,178 0,178" fill="#FFFFFF"/><polygon points="100,178 156,118 156,74 78,154" fill="#FFFFFF"/><polygon points="200,0 158,0 74,90 48,62 48,108 74,136 164,40 164,178 200,178" fill="#5FA897"/></svg>
+            <span class="footer-brand__name" translate="no">MAZELU</span>
+          </a>
+          <p class="footer-company">Công ty TNHH Công nghệ Trao đổi nhiệt Mazelu Vô Tích</p>
+          <p class="footer-address">Số 18 đường Đông Đinh Hương (Dingxiang East Rd), trấn Hồ Đại, quận Tân Hồ, Vô Tích, Giang Tô, Trung Quốc</p>
+          <p class="footer-scope" data-scope-boundary>Giấy phép chế tạo thiết bị cơ khí thông thường (không bao gồm thiết bị đặc biệt) cho thường áp, chân không và áp thấp.</p>
+        </div>
+        <div>
+          <h2 class="footer-col__title">Điều hướng</h2>
+          <ul class="footer-links"><li><a href="../../vi/products/index.html">Sản phẩm</a></li><li><a href="../../vi/applications/index.html">Ứng dụng</a></li><li><a href="../../vi/sizing/index.html">Tính nhiệt</a></li><li><a href="../../vi/manufacturing/index.html">Nhà máy</a></li><li><a href="../../vi/documents/index.html">Tài liệu</a></li></ul>
+        </div>
+        <div>
+          <h2 class="footer-col__title">Nhóm sản phẩm</h2>
+          <ul class="footer-links"><li><a href="../../vi/products/index.html?div=fin">Ống cánh tản nhiệt</a></li><li><a href="../../vi/products/index.html?div=ne">Năng lượng mới OEM</a></li><li><a href="../../vi/products/index.html?div=heavy">Tấm xoắn, ống chùm &amp; bồn</a></li></ul>
+        </div>
+        <div>
+          <h2 class="footer-col__title">Xưởng Vô Tích</h2>
+          <dl class="footer-contact-list">
+            <div>
+              <dt>Kỹ thuật &amp; xuất khẩu: ông Liu (Mr. Liu)</dt>
+              <dd><a href="tel:+8618795613962" class="tabular">+86 187 9561 3962</a></dd>
+            </div>
+            <div>
+              <dt>Email RFQ kỹ thuật</dt>
+              <dd><a href="mailto:sales@wxjnhr.com">sales@wxjnhr.com</a></dd>
+            </div>
+            <div>
+              <dt>Nhắn tin WhatsApp</dt>
+              <dd><a href="https://wa.me/8618795613962" target="_blank" rel="noopener noreferrer">+86 187 9561 3962</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Công ty TNHH Công nghệ Trao đổi nhiệt Mazelu Vô Tích</span>
+        <div class="footer-bottom__meta">
+          <span>Thông số là dải tham khảo phi tiêu chuẩn; kết cấu, vật liệu và áp suất chốt theo thỏa thuận kỹ thuật.</span>
+          
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/data-vi.js" defer></script>
+  <script src="../../assets/js/core.js" defer></script>
+  <script src="../../assets/js/sizing.js" defer></script>
+</body>
+</html>
