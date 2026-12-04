@@ -1,0 +1,41 @@
+# robots.txt for the MAZELU GEO hub mirror
+# Search / AI-search crawlers: ALLOW
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Training opt-out (optional)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+# Shared training preference (2026)
+User-agent: __usage_ai-training
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ltt2003m-hash.github.io/mazelu-flagship-preview/geo/sitemap.xml

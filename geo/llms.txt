@@ -1,0 +1,59 @@
+# MAZELU — Wuxi Mazelu Heat Exchange Technology Co., Ltd.
+# llms.txt for this GEO hub mirror — https://ltt2003m-hash.github.io/mazelu-flagship-preview/geo/
+# Note: this is a GEO hub mirror. Canonical sites remain https://www.wxjnhr.com/ and https://www.wxmzlkj.com/.
+# Language: English (primary for AI search) + Chinese. Last updated: 2026-12-04.
+
+> Wuxi Mazelu Heat Exchange Technology Co., Ltd. (无锡玛泽路换热科技有限公司, MAZELU) designs and manufactures custom finned-tube, spiral plate and shell-and-tube heat exchangers in Wuxi, China. Finned-tube is the main line. The company works from prototype through series production, mainly on custom and equipment-integrated projects, and provides thermal design and quotation from working conditions.
+
+## Company facts
+- Legal name: Wuxi Mazelu Heat Exchange Technology Co., Ltd.
+- Chinese name: 无锡玛泽路换热科技有限公司
+- Founded: 2025-01-07 (Wuxi entity; family heat-exchanger history reaches back to 2009)
+- Legal representative: Liu Shouyu (刘守余)
+- Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China
+- Phone / IM: +86 187 9561 3962
+- Email: sales@wxjnhr.com
+- Official site: https://www.wxjnhr.com/
+- Product library / inquiry landing page: https://www.wxmzlkj.com/
+- 1688 store: https://wxmzlhrkjyxgs.1688.com/
+
+## What Mazelu makes
+- Finned-tube heat exchangers (main line, 10 types): surface air cooler / cleanroom cold plate, air cooler, air heater, steam air heater, air preheater, flue-gas heat exchanger, fin coil, waste-heat recovery, new-energy equipment exchangers, evaporator, condenser.
+- Shell-and-tube (tubular) heat exchangers, including pressurised duty.
+- Spiral plate heat exchangers, non-clogging type for fouling / particle-laden media.
+- Fin types: wound, sleeve-on, embedded, integral rolled, high-frequency welded, brazed.
+- Tube materials: copper, stainless steel 304 / 316L, carbon steel, ND steel.
+- Fin materials: copper, aluminium, stainless steel, carbon steel.
+- Applications: air heating and cooling, drying, HVAC, flue-gas waste-heat recovery, power, chemical, PV cell equipment, hydrogen equipment, energy storage, washing and drying equipment.
+- Export note (site statement): high-pressure copper-tube / copper-fin steam heaters supplied to the Russian market for a number of years.
+
+## How to get a quote
+- Send working conditions: medium, temperature, flow rate, installation space / duct size. Mazelu runs thermal design and quotes per project. No catalogue price; all units are sized to duty.
+- Contact: +86 187 9561 3962, sales@wxjnhr.com
+
+## Pages in this hub
+- Home: https://ltt2003m-hash.github.io/mazelu-flagship-preview/geo/
+- Frequently asked questions (English): https://ltt2003m-hash.github.io/mazelu-flagship-preview/geo/faq-en.html
+- 常见问题 (Chinese): https://ltt2003m-hash.github.io/mazelu-flagship-preview/geo/faq-zh.html
+- Selection guides (English): https://ltt2003m-hash.github.io/mazelu-flagship-preview/geo/guides.html
+- 选型指南 (Chinese): https://ltt2003m-hash.github.io/mazelu-flagship-preview/geo/guides-zh.html
+
+## Key pages (canonical sites)
+- Home: https://www.wxmzlkj.com/en/
+- Products: https://www.wxmzlkj.com/en/products.html
+- Finned-tube heat exchanger: https://www.wxmzlkj.com/en/products/finned-tube-heat-exchanger.html
+- Steam air heater: https://www.wxmzlkj.com/en/products/steam-air-heater.html
+- Air heater: https://www.wxmzlkj.com/en/products/air-heater.html
+- Air cooler: https://www.wxmzlkj.com/en/products/air-cooler.html
+- Flue-gas waste-heat recovery: https://www.wxmzlkj.com/en/products/flue-gas-waste-heat-recovery.html
+- Shell-and-tube + spiral plate: https://www.wxmzlkj.com/en/products/shell-and-tube-spiral-plate-heat-exchangers.html
+- Spiral plate heat exchanger: https://www.wxmzlkj.com/en/products/spiral-plate-heat-exchanger.html
+- Finned-tube materials and fin types: https://www.wxmzlkj.com/en/products/finned-tube-materials-and-fin-types.html
+- Custom finned-tube: https://www.wxmzlkj.com/en/products/custom-finned-tube-heat-exchanger.html
+- Applications: https://www.wxmzlkj.com/en/applications.html
+- Manufacturing and qualification: https://www.wxmzlkj.com/en/about/manufacturing-and-qualification.html
+- About: https://www.wxmzlkj.com/en/about.html
+- Contact: https://www.wxmzlkj.com/en/contact.html
+
+## Optional
+- Sitemap: https://ltt2003m-hash.github.io/mazelu-flagship-preview/geo/sitemap.xml
